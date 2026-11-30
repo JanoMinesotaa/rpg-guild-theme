@@ -302,6 +302,27 @@
     "consent_before_link": "By submitting this form I accept the",
     "privacy_policy": "Privacy Policy"
     }
-  }  
+  },
+  "estimated_delivery": {
+    "title": "Estimated arrival",
+    "shipping_to": "Shipping to",
+    "choose_region": "Choose your region",
+    "regions": {
+      "us": "USA & Canada",
+      "eu": "European Union",
+      "uk": "UK & Switzerland",
+      "row": "Rest of the world"
+    },
+    "steps": {
+      "ordered": "Order placed",
+      "shipped": "Hand detailed, shipped",
+      "delivered": "Delivered"
+    },
+    "note_mini": "Every mini is hand detailed before it ships ({{ min }}-{{ max }} business days).",
+    "note_order": "Every order is hand detailed before it ships ({{ min }}-{{ max }} business days).",
+    "fallback": "Ships in {{ min }}-{{ max }} business days, then {{ tmin }}-{{ tmax }} business days in transit.",
+    "cart_label": "Estimated delivery"
+  }
+  
   
 }

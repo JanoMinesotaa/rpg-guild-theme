@@ -307,7 +307,28 @@
     "consent_before_link": "En envoyant ce formulaire, j’accepte la",
     "privacy_policy": "Politique de confidentialité"
     } 
+  },
+  "estimated_delivery": {
+    "title": "Arrivée estimée",
+    "shipping_to": "Livraison vers",
+    "choose_region": "Choisissez votre région",
+    "regions": {
+      "us": "États-Unis & Canada",
+      "eu": "Union européenne",
+      "uk": "Royaume-Uni & Suisse",
+      "row": "Reste du monde"
+    },
+    "steps": {
+      "ordered": "Commande passée",
+      "shipped": "Finie à la main, expédiée",
+      "delivered": "Livrée"
+    },
+    "note_mini": "Chaque figurine est finie à la main avant l’expédition ({{ min }}-{{ max }} jours ouvrés).",
+    "note_order": "Chaque commande est finie à la main avant l’expédition ({{ min }}-{{ max }} jours ouvrés).",
+    "fallback": "Expédition sous {{ min }}-{{ max }} jours ouvrés, puis {{ tmin }}-{{ tmax }} jours ouvrés de transport.",
+    "cart_label": "Livraison estimée"
   }
+
   
 }
 

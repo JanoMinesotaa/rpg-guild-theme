@@ -301,6 +301,27 @@
       "consent_before_link": "Mit dem Absenden dieses Formulars akzeptiere ich die",
       "privacy_policy": "Datenschutzerklärung"
     }
+  },
+  "estimated_delivery": {
+    "title": "Voraussichtliche Ankunft",
+    "shipping_to": "Versand nach",
+    "choose_region": "Wählen Sie Ihre Region",
+    "regions": {
+      "us": "USA & Kanada",
+      "eu": "Europäische Union",
+      "uk": "Großbritannien & Schweiz",
+      "row": "Rest der Welt"
+    },
+    "steps": {
+      "ordered": "Bestellung aufgegeben",
+      "shipped": "Von Hand veredelt, versendet",
+      "delivered": "Zugestellt"
+    },
+    "note_mini": "Jede Miniatur wird vor dem Versand von Hand veredelt ({{ min }}-{{ max }} Werktage).",
+    "note_order": "Jede Bestellung wird vor dem Versand von Hand veredelt ({{ min }}-{{ max }} Werktage).",
+    "fallback": "Versand in {{ min }}-{{ max }} Werktagen, danach {{ tmin }}-{{ tmax }} Werktage Lieferzeit.",
+    "cart_label": "Voraussichtliche Lieferung"
   }
+
   
 }
