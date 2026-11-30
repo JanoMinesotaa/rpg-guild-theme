@@ -10,6 +10,16 @@ Konwencja: najnowsze na górze.
 
 ---
 
+## 2026-11-30
+
+### Rabaty: BLACKWEEK otwarty dla wszystkich klientów `[poza repo]`
+
+- **Co:** `discountCodeBasicUpdate` na BLACKWEEK (`gid://shopify/DiscountCodeNode/1639890780426`): kto może użyć - z segmentu „Email subscribers” na wszystkich. Reszta bez zmian: -15%, te same 3 kolekcje, raz na klienta, koniec 1.12 14:00 CET.
+- **Dlaczego:** 0 użyć od 27.11 przy 30 zamówieniach. Segment w Shopify ma 2145 osób, a mail Black Week z edrone poszedł do 3273 (plus 2648 NOCA) - co najmniej ok. 1/3 adresatów nie ma zgody zapisanej w Shopify i dostawała „kod nie jest dla Ciebie dostępny”. Decyzja Jana 30.11.
+- **Sprawdzone (draftOrderCalculate, nic nie zapisuje):** przed zmianą - subskrybent -15% na figurki, kości i zestawy, Mystery Box i Terrain bez rabatu, Custom Bundle odrzucony, osoba bez zgody odrzucona. Po zmianie - osoba bez zgody i gość bez e-maila dostają -15%, Mystery Box nadal bez rabatu.
+- **Do zrobienia osobno:** zgody z edrone nie trafiają do Shopify - przy następnej kampanii na segment trzeba to najpierw zsynchronizować.
+- **Jak cofnąć:** `rollback/blackweek-przed-otwarciem-2026-11-30.json` (context z powrotem na segment `gid://shopify/Segment/500598735114`).
+
 ## 2026-11-28
 
 ### Brama partnerów: Crippled God pomija GR/GB/US także na torze Order Desk `[poza repo]`
