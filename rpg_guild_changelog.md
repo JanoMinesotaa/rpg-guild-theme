@@ -12,6 +12,14 @@ Konwencja: najnowsze na górze.
 
 ## 2026-11-30
 
+### Custom DnD Miniatures | Printed to Order: „Write to us” zamiast „Add to cart”
+- **Co:** nowy szablon `templates/product.custom-print.json` (kopia `product.json` z LIVE z 3.11) i nowy blok `blocks/custom-print-contact.liquid` (commity `416abbf`, `3bc6a70`). W szablonie ukryte (`disabled`) cena i blok „buy buttons” (ilość, Add to cart, szybka płatność). Na ich miejscu przycisk „Write to us”, który otwiera okienko (`dialog.js` motywu) z formularzem kontaktowym motywu i przyciskiem „Upload your files” do folderu Google Drive. Okienko ma schemat `scheme-2` (na jasnym etykiety formularza, zapisane w `contact-form.liquid` na sztywno jako #F0E7D3, były niewidoczne). Po wysłaniu formularza okienko otwiera się samo (adres strony kończy się `#ContactForm-…`), żeby było widać komunikat.
+- **Gdzie:** tylko produkt `custom-dnd-minis-printed-to-order`. Miał przypisany szablon `custom-print`, którego plik nie istniał, więc wyświetlał zwykły szablon. Skan 6628 produktów: żaden inny nie używa `custom-print`. Produkt `custom-print-service-rpg-guild` bez zmian.
+- **Tłumaczenia `[poza repo]`:** `translationsRegister` DE/FR dla przycisku, tekstu w okienku i przycisku wgrania (6 tłumaczeń).
+- **Dlaczego:** prośba Jana - zamówienie na wydruk ma iść przez kontakt i pliki, nie przez koszyk za 0 USD.
+- **Sprawdzenie:** LIVE, EN desktop (Chromium) i iPhone 15 (WebKit), DE i FR: przycisk, okienko, formularz, link do Drive w nowej karcie, brak ceny i Add to cart, samo otwarcie okienka po wysłaniu. Theme check: bez nowych uwag poza fałszywymi alarmami bloków aplikacji (jak w `product.json`).
+- **Jak cofnąć:** usunąć `templates/product.custom-print.json` z motywu (produkt wraca do zwykłego szablonu), potem `blocks/custom-print-contact.liquid`.
+
 ### Brama partnerów (Val Town): kraj z Etsy zamieniany na kod ISO `[poza repo]`
 - **Co:** `cg.ts` w `janstarosta/rpg-partner-gateway` wgrany z commitu `6c6a135` (wersja vala 111, 30.11 21:33). Pełna nazwa kraju („THE NETHERLANDS”, „Germany”, „Scotland”) idzie do Base jako kod ISO. Nieznanej nazwy brama nie wysyła, tylko zgłasza alarm `unknown_country`.
 - **Dlaczego:** Base obcina pełną nazwę do 2 liter, więc „THE NETHERLANDS” trafiało jako TH (Tajlandia). Dwa takie zamówienia poprawione ręcznie (wpis niżej).
