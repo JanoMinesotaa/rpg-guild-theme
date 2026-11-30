@@ -12,6 +12,11 @@ Konwencja: najnowsze na górze.
 
 ## 2026-11-30
 
+### [poza repo] Pliki do maila Mini of the Month (grudzien) w Content > Files
+- `motm-2026-12-hero.png` (1050x1500, 174 KB) i `motm-2026-12-wolf.png` (760x760, 80 KB) - publiczne adresy obrazkow do newslettera edrone (`Black Friday 2026/11-edrone/maile/motm-2026-12/`). Wgrane przez `stagedUploadsCreate` + `fileCreate`, status READY, oba adresy zwracaja 200.
+- Hero: plakat od Jana podbity w Recrafcie do 1050x1500, biale tlo wokol rwanej krawedzi zamienione na przezroczystosc. Medalion z wilkiem: grafika od Jana z 30.11, przeskalowana do 760x760.
+- Sklepu nie zmieniaja - same pliki w bibliotece. **Jak cofnac:** Content > Files, filtr `motm-2026-12`, usunac oba po wysylce maila.
+
 ### edrone: segment „BF1 - otworzyli mail z kodem BLACKWEEK (27-28.11)” `[poza repo]`
 
 - **Co:** nowy segment w edrone (CRM → Segments): subskrybenci (engaged i unengaged), którzy otworzyli dowolny newsletter między 27 a 28.11. W tym oknie poszły tylko BF1 (27.11 13:21) i NOCA BF1 (28.11 13:21), oba z kodem BLACKWEEK. 588 kontaktów przy zapisie.
