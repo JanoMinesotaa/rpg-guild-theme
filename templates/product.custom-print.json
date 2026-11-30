@@ -602,6 +602,7 @@
               "type": "custom-print-contact",
               "settings": {
                 "label": "Write to us",
+                "color_scheme": "scheme-2",
                 "padding-block-start": 42,
                 "padding-block-end": 0
               },
@@ -610,8 +611,8 @@
                   "type": "text",
                   "static": true,
                   "settings": {
-                    "text": "<h3>Tell us about your custom miniature</h3><p>Describe what you need and leave your email. Have files or references (STL, sketches, photos)? Upload them to our folder using the button below and mention the file name in your message.</p>",
-                    "type_preset": "rte",
+                    "text": "<p><strong>Tell us about your custom miniature</strong></p><p>Describe what you need and leave your email. Have files or references (STL, sketches, photos)? Upload them to our folder using the button below and mention the file name in your message.</p>",
+                    "type_preset": "paragraph",
                     "width": "100%"
                   },
                   "blocks": {}

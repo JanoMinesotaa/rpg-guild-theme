@@ -25,7 +25,7 @@
 
   <dialog
     ref="dialog"
-    class="popup-link__content dialog-modal color-{{ settings.popover_color_scheme }}"
+    class="popup-link__content dialog-modal color-{{ block.settings.color_scheme }}"
     scroll-lock
   >
     <div class="popup-link__inner custom-print-contact__inner">
@@ -78,6 +78,12 @@
       "id": "label",
       "label": "t:settings.label",
       "default": "Write to us"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-2"
     },
     {
       "type": "range",
