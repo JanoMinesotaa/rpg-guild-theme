@@ -212,11 +212,39 @@
                     "swym_hover_atw_button_border_radius": 4,
                     "swym_custom_css": ""
                   }
+                },
+                "text_cp_hero": {
+                  "type": "text",
+                  "settings": {
+                    "enable_custom_font": false,
+                    "custom_class": "",
+                    "text": "<p>Send us an STL, a mini from our catalogue or just a picture. We print it, clean it and prime it, ready for your brush.</p><ul><li>Resin, 28 or 32 mm, up to 40 microns</li><li>Supports removed, surfaces smoothed, primed</li><li>Leaves the workshop in 5-7 working days</li><li>Quoted before you pay, printed in the EU</li></ul>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 12,
+                    "padding-block-end": 8,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "review_NhCEe3",
                 "text_xrnftG",
+                "text_cp_hero",
                 "price_tVjtKg",
                 "wishlist_plus_wishlist_pdp_button_rTJyrM"
               ]
@@ -602,8 +630,12 @@
               "type": "custom-print-contact",
               "settings": {
                 "label": "Write to us",
-                "color_scheme": "scheme-2",
-                "padding-block-start": 42,
+                "heading": "Tell us about your miniature",
+                "submit_label": "Send message",
+                "upload_label": "Upload your files",
+                "upload_link": "https://drive.google.com/drive/folders/1IRqBdiqw4JW59JKWaJUxikV4_VmDGIEA?usp=sharing",
+                "color_scheme": "scheme-1",
+                "padding-block-start": 8,
                 "padding-block-end": 0
               },
               "blocks": {
@@ -611,39 +643,9 @@
                   "type": "text",
                   "static": true,
                   "settings": {
-                    "text": "<p><strong>Tell us about your custom miniature</strong></p><p>Describe what you need and leave your email. Have files or references (STL, sketches, photos)? Upload them to our folder using the button below and mention the file name in your message.</p>",
+                    "text": "<p>Describe what you need. Files or references? Upload them first, then mention the file name in your message.</p>",
                     "type_preset": "paragraph",
                     "width": "100%"
-                  },
-                  "blocks": {}
-                },
-                "form": {
-                  "type": "contact-form",
-                  "static": true,
-                  "settings": {
-                    "form_type": "contact",
-                    "width": "custom",
-                    "custom_width": 100,
-                    "width_mobile": "custom",
-                    "custom_width_mobile": 100
-                  },
-                  "blocks": {}
-                },
-                "upload": {
-                  "type": "button",
-                  "static": true,
-                  "settings": {
-                    "label": "Upload your files",
-                    "link": "https://drive.google.com/drive/folders/1IRqBdiqw4JW59JKWaJUxikV4_VmDGIEA?usp=sharing",
-                    "open_in_new_tab": true,
-                    "custom_class": "",
-                    "style_class": "button-secondary",
-                    "anchor": "",
-                    "append_anchor_to_link": false,
-                    "width": "custom",
-                    "custom_width": 100,
-                    "width_mobile": "custom",
-                    "custom_width_mobile": 100
                   },
                   "blocks": {}
                 }
