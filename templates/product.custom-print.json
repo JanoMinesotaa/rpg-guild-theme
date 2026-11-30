@@ -218,7 +218,7 @@
                   "settings": {
                     "enable_custom_font": false,
                     "custom_class": "",
-                    "text": "<p>Send us an STL, a mini from our catalogue or just a picture. We print it, clean it and prime it, ready for your brush.</p><ul><li>Resin, 28 or 32 mm, up to 40 microns</li><li>Supports removed, surfaces smoothed, primed</li><li>Leaves the workshop in 5-7 working days</li><li>Quoted before you pay, printed in the EU</li></ul>",
+                    "text": "<p>Got a character in your head, a file, or a mini you love? We turn it into a miniature you can paint and bring to the table.</p><ul><li>Your hero, villain or pet, made into a mini</li><li>Arrives clean and primed, ready to paint</li><li>Ready to ship in about a week</li><li>You see the price before you pay a thing</li></ul>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -632,26 +632,11 @@
               "type": "custom-print-contact",
               "settings": {
                 "label": "Write to us",
-                "heading": "Tell us about your miniature",
-                "submit_label": "Send message",
-                "upload_label": "Upload your files",
-                "upload_link": "https://drive.google.com/drive/folders/1IRqBdiqw4JW59JKWaJUxikV4_VmDGIEA?usp=sharing",
-                "color_scheme": "scheme-1",
+                "link": "shopify://pages/contact",
                 "padding-block-start": 8,
                 "padding-block-end": 0
               },
-              "blocks": {
-                "intro": {
-                  "type": "text",
-                  "static": true,
-                  "settings": {
-                    "text": "<p>Describe what you need. Files or references? Upload them first, then mention the file name in your message.</p>",
-                    "type_preset": "paragraph",
-                    "width": "100%"
-                  },
-                  "blocks": {}
-                }
-              }
+              "blocks": {}
             }
           },
           "block_order": [

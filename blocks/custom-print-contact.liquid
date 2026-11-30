@@ -1,160 +1,26 @@
 {%- doc -%}
-  Przycisk w stylu produktowego CTA sklepu, który otwiera okienko z formularzem kontaktowym motywu
-  (e-mail, wiadomość, zgoda) i przyciskiem do folderu na pliki.
+  Przycisk w stylu produktowego CTA sklepu (jak „Add to cart”), prowadzący do strony kontaktu.
   Używany w szablonie product.custom-print (Custom DnD Miniatures | Printed to Order).
-  Po wysłaniu formularza strona się przeładowuje - okienko otwiera się samo, żeby było widać komunikat.
 {%- enddoc -%}
 
-<script
-  src="{{ 'dialog.js' | asset_url }}"
-  type="module"
-></script>
-
-<dialog-component
-  class="custom-print-contact spacing-style"
-  style="{% render 'spacing-style', settings: block.settings %}"
-  data-custom-print-contact="{{ block.id }}"
-  {{ block.shopify_attributes }}
->
-  <button
-    type="button"
-    on:click="/showDialog"
-    class="button add-to-cart-button"
+{%- if block.settings.link != blank -%}
+  <div
+    class="custom-print-contact spacing-style"
+    style="{% render 'spacing-style', settings: block.settings %}"
+    {{ block.shopify_attributes }}
   >
-    {{- block.settings.label | escape -}}
-  </button>
-
-  <dialog
-    ref="dialog"
-    class="popup-link__content dialog-modal custom-print-contact__dialog color-{{ block.settings.color_scheme }}"
-    scroll-lock
-  >
-    <div class="use-rosarivo">
-      <h2 class="h4 custom-print-contact__title">{{ block.settings.heading | escape }}</h2>
-    </div>
-    {% content_for 'block', type: 'text', id: 'intro' %}
-
-    {%- capture actions -%}
-      {%- if block.settings.upload_link != blank -%}
-        <a
-          href="{{ block.settings.upload_link }}"
-          class="button button-secondary custom-print-contact__upload"
-          target="_blank"
-          rel="noopener"
-        >
-          {{- block.settings.upload_label | escape -}}
-        </a>
-      {%- endif -%}
-      <button type="submit" class="button add-to-cart-button">
-        {{- block.settings.submit_label | escape -}}
-      </button>
-    {%- endcapture -%}
-    {%- render 'contact-form', settings: block.settings, submit_button: actions, block: block -%}
-
-    <button
-      ref="closeButton"
-      on:click="/closeDialog"
-      class="button popup-link__close"
-      aria-label="{{ 'accessibility.close_dialog' | t }}"
+    <a
+      href="{{ block.settings.link }}"
+      class="button add-to-cart-button"
     >
-      {{- 'icon-close.svg' | inline_asset_content -}}
-    </button>
-  </dialog>
-</dialog-component>
-
-<script type="module">
-  const el = document.querySelector('[data-custom-print-contact="{{ block.id }}"]');
-  const form = el && el.querySelector('form');
-  if (form && location.hash === '#' + form.id) {
-    customElements.whenDefined('dialog-component').then(() => el.showDialog());
-  }
-</script>
+      {{- block.settings.label | escape -}}
+    </a>
+  </div>
+{%- endif -%}
 
 {% stylesheet %}
   .custom-print-contact {
     max-width: 28rem;
-  }
-
-  .custom-print-contact__dialog.dialog-modal {
-    width: min(34rem, calc(100vw - 2 * var(--margin-md)));
-    max-height: calc(100dvh - 2 * var(--margin-md));
-    padding: var(--padding-3xl);
-  }
-
-  .custom-print-contact__title {
-    margin: 0 0 var(--margin-sm);
-    padding-inline-end: var(--padding-xl);
-  }
-
-  /* base.css ustawia .contact-form i jego pola z !important - tu tylko w okienku */
-  .custom-print-contact__dialog .contact-form {
-    padding: 0 !important;
-    margin-block-start: var(--margin-md);
-  }
-
-  .custom-print-contact__dialog .contact-form input,
-  .custom-print-contact__dialog .contact-form textarea {
-    padding: 12px 16px !important;
-  }
-
-  .custom-print-contact__dialog .contact-form__form {
-    gap: var(--gap-sm);
-  }
-
-  .custom-print-contact__dialog .contact-form__group:has([name='contact[name]']),
-  .custom-print-contact__dialog .contact-form__group:has([name='contact[phone]']) {
-    display: none;
-  }
-
-  /* snippet contact-form ma jasne #F0E7D3 na sztywno (pod ciemne tło strony Contact) */
-  .custom-print-contact__dialog .contact-form__label,
-  .custom-print-contact__dialog .contact-form__checkbox-label,
-  .custom-print-contact__dialog .contact-form__checkbox-label a {
-    color: var(--color-foreground);
-  }
-
-  .custom-print-contact__dialog .contact-form__input--textarea {
-    min-height: 7.5rem;
-    height: 7.5rem;
-  }
-
-  .custom-print-contact__dialog .form-button-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: var(--gap-sm);
-    margin-block: var(--margin-xs) 0;
-  }
-
-  .custom-print-contact__upload {
-    width: 100%;
-    height: 54px;
-    border-radius: 4px;
-    font-family: 'Rosarivo', serif;
-    font-size: 16px;
-  }
-
-  @media screen and (max-width: 749px) {
-    /* na telefonie okienko zajmuje prawie cały ekran - tło ciemniejsze niż strona, żeby było widać, że to okienko */
-    .custom-print-contact__dialog.dialog-modal {
-      height: fit-content;
-      margin-block: auto;
-      padding: var(--padding-xl);
-      background-color: color-mix(in srgb, var(--color-background) 82%, var(--color-foreground));
-    }
-
-    .custom-print-contact__dialog .contact-form__input--textarea {
-      min-height: 5rem;
-      height: 5rem;
-    }
-
-    .custom-print-contact__dialog .form-button-wrapper {
-      grid-template-columns: 1fr;
-      gap: var(--gap-xs);
-    }
-
-    .custom-print-contact__dialog .form-button-wrapper > * {
-      height: 48px !important;
-    }
   }
 {% endstylesheet %}
 
@@ -170,33 +36,9 @@
       "default": "Write to us"
     },
     {
-      "type": "text",
-      "id": "heading",
-      "label": "t:settings.heading",
-      "default": "Tell us about your miniature"
-    },
-    {
-      "type": "text",
-      "id": "submit_label",
-      "label": "Submit label",
-      "default": "Send message"
-    },
-    {
-      "type": "text",
-      "id": "upload_label",
-      "label": "Upload label",
-      "default": "Upload your files"
-    },
-    {
       "type": "url",
-      "id": "upload_link",
-      "label": "Upload link"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:settings.color_scheme",
-      "default": "scheme-1"
+      "id": "link",
+      "label": "t:settings.link"
     },
     {
       "type": "range",
