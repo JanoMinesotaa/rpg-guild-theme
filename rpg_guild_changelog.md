@@ -10,6 +10,14 @@ Konwencja: najnowsze na górze.
 
 ---
 
+## 2026-12-01
+
+### Telefon, strony produktów: ukryte pływające serduszko Swym
+- **Co:** `assets/base.css`, zaraz pod regułą `.swym-heart` (safe-area): `@media (max-width: 767px) { body:has(.product-information) .swym-heart { display: none !important } }`. Commit `a231217`, punkt cofnięcia: tag `przed-swym-heart-mobile-pdp`.
+- **Dlaczego:** na telefonie serduszko (`#swym-anchor`, 40x40, lewy dolny róg) zasłaniało lewy brzeg przycisku CTA na karcie produktu. Karta ma własne serduszko pod tytułem.
+- **Sprawdzenie:** LIVE, iPhone 15 WebKit: ukryte na 2 produktach, widoczne na stronie głównej; desktop: widoczne. Odczyt kontrolny pliku: 0 różnic z repo.
+- **Jak cofnąć:** usunąć ten blok z `base.css` i wgrać plik (albo `git checkout przed-swym-heart-mobile-pdp -- assets/base.css`).
+
 ## 2026-11-30
 
 ### Custom DnD Miniatures | Printed to Order: przycisk do strony Contact, prostszy tekst (23:33)
