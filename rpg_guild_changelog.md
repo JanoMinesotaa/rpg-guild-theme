@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-11-30
 
+### edrone: segment „BF1 - otworzyli mail z kodem BLACKWEEK (27-28.11)” `[poza repo]`
+
+- **Co:** nowy segment w edrone (CRM → Segments): subskrybenci (engaged i unengaged), którzy otworzyli dowolny newsletter między 27 a 28.11. W tym oknie poszły tylko BF1 (27.11 13:21) i NOCA BF1 (28.11 13:21), oba z kodem BLACKWEEK. 588 kontaktów przy zapisie.
+- **Dlaczego:** zlecenie Jana - lista osób, które widziały kod, np. do przypomnienia przed końcem BLACKWEEK. Edrone nie ma w segmentach filtra „otworzył konkretny newsletter”, stąd okno dat. Nie obejmuje osób, które otworzyły BF1 dopiero 29-30.11.
+- **Jak cofnąć:** usunąć segment w edrone (CRM → Segments → menu przy segmencie).
+
 ### Rabaty: BLACKWEEK otwarty dla wszystkich klientów `[poza repo]`
 
 - **Co:** `discountCodeBasicUpdate` na BLACKWEEK (`gid://shopify/DiscountCodeNode/1639890780426`): kto może użyć - z segmentu „Email subscribers” na wszystkich. Reszta bez zmian: -15%, te same 3 kolekcje, raz na klienta, koniec 1.12 14:00 CET.
