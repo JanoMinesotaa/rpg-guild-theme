@@ -62,11 +62,6 @@
     "main": {
       "type": "product-information",
       "blocks": {
-        "delivery_timer_visual_timer_ixKRw6": {
-          "type": "shopify://apps/delivery-timer/blocks/visual_timer/bace9725-6846-4fad-8461-027a1ac43ad8",
-          "disabled": true,
-          "settings": {}
-        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
@@ -552,9 +547,7 @@
           ]
         }
       },
-      "block_order": [
-        "delivery_timer_visual_timer_ixKRw6"
-      ],
+      "block_order": [],
       "settings": {
         "product": "{{ closest.product }}",
         "content_width": "content-center-aligned",

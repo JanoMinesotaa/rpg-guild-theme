@@ -328,9 +328,11 @@
               "type": "shopify://apps/eb-easy-bundle-builder/blocks/app-block-bundleUpsell/05b1325c-6303-4da5-8e2f-b13ab2a50e1a",
               "settings": {}
             },
-            "delivery_timer_visual_timer_N8zyKW": {
-              "type": "shopify://apps/delivery-timer/blocks/visual_timer/bace9725-6846-4fad-8461-027a1ac43ad8",
-              "settings": {}
+            "estimated_delivery_main": {
+              "type": "estimated-delivery",
+              "settings": {
+                "note": "mini"
+              }
             },
             "group_JbmQwr": {
               "type": "group",
@@ -660,7 +662,7 @@
             "buy_buttons_eYQEYi",
             "custom_print_contact",
             "eb_easy_bundle_builder_app_block_bundle_upsell_aEgzGW",
-            "delivery_timer_visual_timer_N8zyKW",
+            "estimated_delivery_main",
             "group_JbmQwr"
           ]
         }
