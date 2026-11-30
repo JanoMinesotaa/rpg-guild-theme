@@ -1319,7 +1319,6 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "product": "{{ closest.product }}",
         "content_width": "content-center-aligned",

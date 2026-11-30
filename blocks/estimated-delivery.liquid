@@ -3,10 +3,20 @@
   reszta świata) i trzy etapy (zamówienie, nadanie, doręczenie). Czasy w dniach roboczych są w ustawieniach
   motywu (grupa Estimated delivery), region startowy z kraju rynku Shopify, wybór klienta zapamiętany
   w localStorage. Daty liczy assets/estimated-delivery.js w przeglądarce (strony są cache'owane).
-  Bez JS widać jedno zdanie z liczbą dni. Gdy któryś czas jest pusty albo 0, blok się nie renderuje.
+  Bez JS widać jedno zdanie z liczbą dni. Nie renderuje się, gdy któryś czas jest pusty albo 0, na gift cardach
+  i na produktach bez wysyłki (np. karty postaci PDF).
 {%- enddoc -%}
 
-{%- capture ed_attributes -%}{%- render 'estimated-delivery-data' -%}{%- endcapture -%}
+{%- liquid
+  assign ed_variant = closest.product.selected_or_first_available_variant
+  if closest.product.gift_card? or ed_variant.requires_shipping == false
+    assign ed_attributes = ''
+  else
+    capture ed_attributes
+      render 'estimated-delivery-data'
+    endcapture
+  endif
+-%}
 
 {%- if ed_attributes != blank -%}
   {%- liquid
@@ -130,7 +140,7 @@
     color: var(--color-foreground);
   }
 
-  /* Miejsce przed paskiem polityk (dawniej reguła dla delivery_timer w base.css) */
+  /* Miejsce przed paskiem polityk (jak blok aplikacji przez regułę order: 7 w base.css, której nie ruszamy) */
   .product-details .group-block-content .estimated-delivery {
     order: 7;
   }
@@ -190,25 +200,17 @@
     transition: var(--ed-transition);
   }
 
-  .estimated-delivery__region:hover {
-    background-color: var(--ed-tint-strong);
-  }
-
   .estimated-delivery__region:active {
     transform: translateY(1px);
   }
 
-  .estimated-delivery__region[aria-expanded='true'] {
+  .estimated-delivery__region[aria-expanded='true'],
+  .estimated-delivery__region[aria-expanded='true']:hover {
     background-color: transparent;
   }
 
   .estimated-delivery__region b {
     font-weight: 600;
-  }
-
-  .estimated-delivery__region:hover b {
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   .estimated-delivery__region::before {
@@ -271,10 +273,6 @@
     font-size: 14px;
     cursor: pointer;
     transition: var(--ed-transition);
-  }
-
-  .estimated-delivery__picker label:hover {
-    background-color: var(--ed-tint);
   }
 
   .estimated-delivery__picker label:active {
@@ -352,6 +350,21 @@
     margin: var(--gap-sm) 0 0;
     font-size: 14px;
     color: var(--color-foreground-muted);
+  }
+
+  @media (hover: hover) {
+    .estimated-delivery__region:hover {
+      background-color: var(--ed-tint-strong);
+    }
+
+    .estimated-delivery__region:hover b {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .estimated-delivery__picker label:hover {
+      background-color: var(--ed-tint);
+    }
   }
 
   @media screen and (max-width: 749px) {

@@ -57,7 +57,8 @@ if (globalThis.customElements && !customElements.get('estimated-delivery')) {
   // Atrybut koszyka dla obslugi (widoczny w zamowieniu), zawsze po angielsku
   const CART_ATTRIBUTE = 'Estimated delivery';
   const REGION_NAMES = { us: 'USA & Canada', eu: 'European Union', uk: 'UK & Switzerland', row: 'Rest of the world' };
-  let pendingAttribute = null;
+  let latestAttribute = null;
+  let attributeQueue = Promise.resolve();
 
   /** <estimated-delivery data-region data-locale data-production data-us data-eu data-uk data-row> */
   class EstimatedDelivery extends HTMLElement {
@@ -115,30 +116,33 @@ if (globalThis.customElements && !customElements.get('estimated-delivery')) {
       for (const element of this.querySelectorAll('[data-ed]')) {
         if (Object.hasOwn(text, element.dataset.ed)) element.textContent = text[element.dataset.ed];
       }
+      const name = this.querySelector('[data-ed="region-name"]');
       for (const input of this.querySelectorAll('[data-ed="picker"] input')) {
         input.checked = input.value === region;
-        const name = this.querySelector('[data-ed="region-name"]');
         if (input.checked && name) name.textContent = input.labels[0]?.textContent.trim() ?? '';
       }
       if (dataset.mode === 'cart') this.#saveCartAttribute(dates, region);
     }
 
-    /** Zapis zakresu do atrybutu koszyka, tylko gdy rozni sie od zapisanego (data-saved z Liquida). */
-    async #saveCartAttribute(dates, region) {
+    /** Zapis zakresu do atrybutu koszyka, gdy rozni sie od zapisanego; zapisy ida po kolei, wygrywa ostatni wybor. */
+    #saveCartAttribute(dates, region) {
       const value = `${formatRange(dates.arriveFrom, dates.arriveTo, 'en')} (${REGION_NAMES[region]})`;
-      if (value === this.dataset.saved || value === pendingAttribute) return;
-      pendingAttribute = value;
-      try {
-        const response = await fetch(`${window.Shopify?.routes?.root ?? '/'}cart/update.js`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ attributes: { [CART_ATTRIBUTE]: value } }),
-        });
-        if (!response.ok) throw new Error(String(response.status));
-        this.dataset.saved = value;
-      } catch {
-        if (pendingAttribute === value) pendingAttribute = null; // blad sieci: koszyk dziala dalej, sprobujemy przy kolejnym renderze
-      }
+      if (value === latestAttribute || (latestAttribute === null && value === this.dataset.saved)) return;
+      latestAttribute = value;
+      attributeQueue = attributeQueue.then(async () => {
+        if (value !== latestAttribute) return; // nowszy wybor czeka w kolejce
+        try {
+          const response = await fetch(`${window.Shopify?.routes?.root ?? '/'}cart/update.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ attributes: { [CART_ATTRIBUTE]: value } }),
+          });
+          if (!response.ok) throw new Error(String(response.status));
+          this.dataset.saved = value;
+        } catch {
+          if (value === latestAttribute) latestAttribute = null; // blad sieci: koszyk dziala dalej, ponowimy przy kolejnym renderze
+        }
+      });
     }
   }
 

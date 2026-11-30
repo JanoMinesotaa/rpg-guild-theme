@@ -1,7 +1,7 @@
 {%- doc -%}
   Wypisuje atrybuty data-* dla elementu <estimated-delivery>: region startowy z kraju rynku Shopify,
   czasy z ustawień motywu (grupa Estimated delivery, dni robocze "min,max") i język strony.
-  Gdy któryś czas jest pusty, zerowy albo min > max, nie wypisuje nic - wywołujący wtedy nie renderuje bloku.
+  Gdy któryś czas jest pusty, zerowy, ułamkowy albo min > max, nie wypisuje nic - wywołujący wtedy nie renderuje bloku.
   Regiony: us (US, CA), uk (GB, CH), eu (27 krajów UE), row (reszta).
 
   @example
@@ -29,7 +29,9 @@
     assign max_key = 'ed_' | append: key | append: '_max'
     assign min = settings[min_key]
     assign max = settings[max_key]
-    if min > 0 and max >= min
+    assign min_whole = min | round
+    assign max_whole = max | round
+    if min > 0 and max >= min and min == min_whole and max == max_whole
       assign attributes = attributes | append: ' data-' | append: key | append: '="' | append: min | append: ',' | append: max | append: '"'
     else
       assign valid = false
