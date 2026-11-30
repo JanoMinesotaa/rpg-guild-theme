@@ -54,6 +54,11 @@ if (globalThis.customElements && !customElements.get('estimated-delivery')) {
   };
   const toRange = (value) => (value || '').split(',').map(Number);
 
+  // Atrybut koszyka dla obslugi (widoczny w zamowieniu), zawsze po angielsku
+  const CART_ATTRIBUTE = 'Estimated delivery';
+  const REGION_NAMES = { us: 'USA & Canada', eu: 'European Union', uk: 'UK & Switzerland', row: 'Rest of the world' };
+  let pendingAttribute = null;
+
   /** <estimated-delivery data-region data-locale data-production data-us data-eu data-uk data-row> */
   class EstimatedDelivery extends HTMLElement {
     #abort;
@@ -114,6 +119,25 @@ if (globalThis.customElements && !customElements.get('estimated-delivery')) {
         input.checked = input.value === region;
         const name = this.querySelector('[data-ed="region-name"]');
         if (input.checked && name) name.textContent = input.labels[0]?.textContent.trim() ?? '';
+      }
+      if (dataset.mode === 'cart') this.#saveCartAttribute(dates, region);
+    }
+
+    /** Zapis zakresu do atrybutu koszyka, tylko gdy rozni sie od zapisanego (data-saved z Liquida). */
+    async #saveCartAttribute(dates, region) {
+      const value = `${formatRange(dates.arriveFrom, dates.arriveTo, 'en')} (${REGION_NAMES[region]})`;
+      if (value === this.dataset.saved || value === pendingAttribute) return;
+      pendingAttribute = value;
+      try {
+        const response = await fetch(`${window.Shopify?.routes?.root ?? '/'}cart/update.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ attributes: { [CART_ATTRIBUTE]: value } }),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        this.dataset.saved = value;
+      } catch {
+        if (pendingAttribute === value) pendingAttribute = null; // blad sieci: koszyk dziala dalej, sprobujemy przy kolejnym renderze
       }
     }
   }

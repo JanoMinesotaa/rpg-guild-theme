@@ -81,6 +81,29 @@
       {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>
   </div>
+
+  {%- if cart.requires_shipping -%}
+    {%- capture ed_attributes -%}{%- render 'estimated-delivery-data' -%}{%- endcapture -%}
+    {%- if ed_attributes != blank -%}
+      <script
+        src="{{ 'estimated-delivery.js' | asset_url }}"
+        type="module"
+      ></script>
+      <estimated-delivery
+        class="cart__summary-item cart__estimated-delivery cart-primary-typography"
+        data-mode="cart"
+        {{ ed_attributes }}
+        data-saved="{{ cart.attributes['Estimated delivery'] | escape }}"
+        data-skip-subtree-update
+      >
+        <span>{{ 'estimated_delivery.cart_label' | t }}</span>
+        <span
+          class="cart-secondary-typography"
+          data-ed="arrive"
+        ></span>
+      </estimated-delivery>
+    {%- endif -%}
+  {%- endif -%}
 </div>
 
 <div class="cart__ctas">
@@ -122,5 +145,11 @@
 
   .cart__installments {
     color: var(--color-foreground);
+  }
+
+  /* Linia Estimated delivery: bez JS (np. moduł niezaładowany) nie pokazujemy pustej daty */
+  .cart__estimated-delivery:not(:defined),
+  .cart__estimated-delivery[hidden] {
+    display: none;
   }
 {% endstylesheet %}
