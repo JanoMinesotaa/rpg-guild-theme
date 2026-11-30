@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-11-30
 
+### Brama partnerów (Val Town): kraj z Etsy zamieniany na kod ISO `[poza repo]`
+- **Co:** `cg.ts` w `janstarosta/rpg-partner-gateway` wgrany z commitu `6c6a135` (wersja vala 111, 30.11 21:33). Pełna nazwa kraju („THE NETHERLANDS”, „Germany”, „Scotland”) idzie do Base jako kod ISO. Nieznanej nazwy brama nie wysyła, tylko zgłasza alarm `unknown_country`.
+- **Dlaczego:** Base obcina pełną nazwę do 2 liter, więc „THE NETHERLANDS” trafiało jako TH (Tajlandia). Dwa takie zamówienia poprawione ręcznie (wpis niżej).
+- **Sprawdzenie:** testy 28/28. Diff w Val Town zgadza się z commitem. Przebieg crona 30.11 21:37 bez błędów (Deno ładuje nowy kod, 54 zamówienia sprawdzone, jedyny odrzut to Etsy 4254780337 bez kraju).
+- **Jak cofnąć:** Val Town, historia vala, powrót do wersji 110 (albo `cg.ts` z tagu `valtown-v110-przed-countrycode` w `Partner-App/gateway`).
+
 ### Base: zamówienia Crippled God - kraj NL zamiast TH i 3 zamówienia do UK wyłączone `[poza repo]`
 - **Co:** w panelu Base kraj dostawy zmieniony z Tajlandii (TH) na Holandię (NL) w zamówieniach 166153711 (Etsy 4255303790, Utrecht) i 165340957 (Etsy 4240497728, Wierden). Zamówienia 165367220, 165367221 i 165367223 (Etsy do UK) przeniesione z CG New do statusu „Inne” (grupa Crippled God, ID 388289) opcją „Przenieś bez uruchamiania akcji automatycznych”.
 - **Dlaczego:** Etsy podaje kraj pełną nazwą („THE NETHERLANDS”), a Base obcina ją do dwóch liter, czyli TH. Zamówienia do UK weszły 25.11, zanim filtr krajów działał na torze Order Desk (UK Nick wysyła sam, ustalenie z 17.11). Poprawka bramy (nazwa kraju na kod ISO) to commit `6c6a135` w `Partner-App/gateway`, czeka na wgranie.
