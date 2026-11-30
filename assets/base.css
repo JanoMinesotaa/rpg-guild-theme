@@ -12716,6 +12716,14 @@ html {
   bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
+/* Telefon, strona produktu: serduszko zaslanialo przycisk CTA, a karta produktu
+   ma wlasne serduszko pod tytulem (Jan, 01.12.2026). Cofniecie: usun ten blok. */
+@media screen and (max-width: 767px) {
+  body:has(.product-information) .swym-heart {
+    display: none !important;
+  }
+}
+
 /* Powiadomienia Swym - to samo. */
 .swym-storefront-layout-notification-position-left,
 .swym-storefront-layout-notification-position-right {
