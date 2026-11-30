@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-11-30
 
+### Custom DnD Miniatures | Printed to Order: przycisk do strony Contact, prostszy tekst (23:33)
+- **Co:** decyzja Jana - bez okienka i bez wgrywania plików. `blocks/custom-print-contact.liquid` to teraz sam link w stylu CTA (`add-to-cart-button`, do 28 rem) z ustawieniem `link` = `shopify://pages/contact`. Hero: tekst dla zwykłego klienta zamiast technicznego (EN w szablonie, DE i FR przez `translationsRegister`). Commit `4051753`.
+- **Uwaga:** lokalny `templates/product.custom-print.json` zawiera też blok `estimated_delivery_main` z równoległej pracy (commit `72c4635`, jeszcze nie na LIVE). Pierwsze wgranie odrzucił Shopify (brak bloku na LIVE), przez ok. 1 min przycisk nie był widoczny. Na LIVE poszedł szablon z LIVE + tylko te zmiany, bez `estimated_delivery_main`.
+- **Sprawdzenie:** LIVE EN/DE/FR: przycisk prowadzi do `/<język>/pages/contact`, brak ceny, Add to cart i okienka, hero przetłumaczony.
+- **Jak cofnąć:** wgrać oba pliki z commitu `670fc87` (wersja z okienkiem).
+
 ### Custom DnD Miniatures | Printed to Order: poprawki wyglądu (23:12)
 - **Co:** commit `670fc87`. Przycisk „Write to us” ma klasę produktowego CTA `add-to-cart-button` (Rosarivo, róg 4 px, beżowa krawędź jak „Add to cart”) i szerokość do 28 rem. Pod tytułem hero: lead i 4 hasła z opisu (blok tekstu `text_cp_hero`). Okienko jasne (`scheme-1`), nagłówek w Rosarivo jako ustawienie bloku, formularz motywu renderowany snippetem `contact-form` z własnymi przyciskami (Upload + Send w stylu CTA). Widać tylko e-mail, wiadomość i zgodę (imię i telefon ukryte CSS-em w okienku). Kolory etykiet i linku polityki ze schematu zamiast zaszytego #F0E7D3, nadpisane globalne `!important` z `base.css` (wcięcie `.contact-form`, padding pól) tylko w okienku. Okienko bez przewijania: limit wysokości od całego ekranu, niższe pole wiadomości; na telefonie wysokość według treści, ciemniejsze tło (`color-mix` z tokenów schematu), przyciski jeden pod drugim.
 - **Sprawdzenie:** najpierw kopia motywu 196657512714 (6 podejść), potem LIVE: desktop 1440x900 (okienko 510 px, bez przewijania), iPhone 15 WebKit (581 px na 659, bez przewijania), DE i FR (12 tłumaczeń `translationsRegister`, nowe klucze, bo zmieniły się teksty).
