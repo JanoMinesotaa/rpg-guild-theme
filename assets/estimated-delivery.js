@@ -39,3 +39,84 @@ export function resolveRegion(stored, fallback) {
   if (REGIONS.includes(stored)) return stored;
   return REGIONS.includes(fallback) ? fallback : 'row';
 }
+
+if (globalThis.customElements && !customElements.get('estimated-delivery')) {
+  const STORAGE_KEY = 'rpg-ed-region';
+  let chosenRegion = null; // wybor w obrebie strony, gdy localStorage jest niedostepny (Safari prywatne)
+
+  const storedRegion = () => {
+    if (chosenRegion) return chosenRegion;
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  };
+  const toRange = (value) => (value || '').split(',').map(Number);
+
+  /** <estimated-delivery data-region data-locale data-production data-us data-eu data-uk data-row> */
+  class EstimatedDelivery extends HTMLElement {
+    #abort;
+
+    connectedCallback() {
+      this.#abort = new AbortController();
+      const { signal } = this.#abort;
+      const toggle = this.querySelector('[data-ed="toggle"]');
+      const picker = this.querySelector('[data-ed="picker"]');
+
+      document.addEventListener('ed:region-change', () => this.render(), { signal });
+      toggle?.addEventListener(
+        'click',
+        () => {
+          const open = picker.hidden;
+          picker.hidden = !open;
+          toggle.setAttribute('aria-expanded', String(open));
+        },
+        { signal }
+      );
+      picker?.addEventListener(
+        'change',
+        (event) => {
+          const region = resolveRegion(event.target.value, this.dataset.region);
+          chosenRegion = region;
+          try {
+            localStorage.setItem(STORAGE_KEY, region);
+          } catch {}
+          document.dispatchEvent(new CustomEvent('ed:region-change', { detail: { region } }));
+        },
+        { signal }
+      );
+      this.render();
+    }
+
+    disconnectedCallback() {
+      this.#abort?.abort();
+    }
+
+    render() {
+      const { dataset } = this;
+      const region = resolveRegion(storedRegion(), dataset.region);
+      const now = new Date();
+      const dates = estimate(now, toRange(dataset.production), toRange(dataset[region]));
+      this.hidden = !dates;
+      if (!dates) return;
+
+      const locale = dataset.locale || document.documentElement.lang || 'en';
+      const text = {
+        arrive: formatRange(dates.arriveFrom, dates.arriveTo, locale),
+        ship: formatRange(dates.shipFrom, dates.shipTo, locale),
+        today: formatRange(now, now, locale),
+      };
+      for (const element of this.querySelectorAll('[data-ed]')) {
+        if (Object.hasOwn(text, element.dataset.ed)) element.textContent = text[element.dataset.ed];
+      }
+      for (const input of this.querySelectorAll('[data-ed="picker"] input')) {
+        input.checked = input.value === region;
+        const name = this.querySelector('[data-ed="region-name"]');
+        if (input.checked && name) name.textContent = input.labels[0]?.textContent.trim() ?? '';
+      }
+    }
+  }
+
+  customElements.define('estimated-delivery', EstimatedDelivery);
+}

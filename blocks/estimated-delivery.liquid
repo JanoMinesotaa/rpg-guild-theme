@@ -1,0 +1,403 @@
+{%- doc -%}
+  Szacowana data doręczenia na karcie produktu: data, wybór regionu (USA & Canada, EU, UK & Switzerland,
+  reszta świata) i trzy etapy (zamówienie, nadanie, doręczenie). Czasy w dniach roboczych są w ustawieniach
+  motywu (grupa Estimated delivery), region startowy z kraju rynku Shopify, wybór klienta zapamiętany
+  w localStorage. Daty liczy assets/estimated-delivery.js w przeglądarce (strony są cache'owane).
+  Bez JS widać jedno zdanie z liczbą dni. Gdy któryś czas jest pusty albo 0, blok się nie renderuje.
+{%- enddoc -%}
+
+{%- capture ed_attributes -%}{%- render 'estimated-delivery-data' -%}{%- endcapture -%}
+
+{%- if ed_attributes != blank -%}
+  {%- liquid
+    assign region = ed_attributes | split: 'data-region="' | last | split: '"' | first
+    assign transit_min_key = 'ed_' | append: region | append: '_min'
+    assign transit_max_key = 'ed_' | append: region | append: '_max'
+    assign regions = 'us,eu,uk,row' | split: ','
+  -%}
+  <script
+    src="{{ 'estimated-delivery.js' | asset_url }}"
+    type="module"
+  ></script>
+
+  <estimated-delivery
+    class="estimated-delivery"
+    {{ ed_attributes }}
+    data-skip-subtree-update
+    {{ block.shopify_attributes }}
+  >
+    <p class="estimated-delivery__fallback">
+      {{
+        'estimated_delivery.fallback'
+        | t:
+          min: settings.ed_production_min,
+          max: settings.ed_production_max,
+          tmin: settings[transit_min_key],
+          tmax: settings[transit_max_key]
+      }}
+    </p>
+
+    <div class="estimated-delivery__ui">
+      <div class="estimated-delivery__head">
+        <p class="estimated-delivery__title use-rosarivo">
+          <span
+            class="estimated-delivery__date"
+            data-ed="arrive"
+            aria-live="polite"
+          ></span>
+          {{ 'estimated_delivery.title' | t -}}
+        </p>
+        <button
+          type="button"
+          class="estimated-delivery__region"
+          data-ed="toggle"
+          aria-expanded="false"
+          aria-controls="EstimatedDelivery-{{ block.id }}"
+        >
+          {{ 'estimated_delivery.shipping_to' | t }} <b data-ed="region-name"></b>
+        </button>
+      </div>
+
+      <fieldset
+        class="estimated-delivery__picker"
+        id="EstimatedDelivery-{{ block.id }}"
+        data-ed="picker"
+        hidden
+      >
+        <legend>{{ 'estimated_delivery.choose_region' | t }}</legend>
+        {%- for item in regions -%}
+          {%- assign region_key = 'estimated_delivery.regions.' | append: item -%}
+          <label>
+            <input
+              type="radio"
+              name="ed-region-{{ block.id }}"
+              value="{{ item }}"
+              {% if item == region %}
+                checked
+              {% endif %}
+            >
+            <span>{{ region_key | t }}</span>
+          </label>
+        {%- endfor -%}
+      </fieldset>
+
+      <ol class="estimated-delivery__steps">
+        <li>
+          <span class="estimated-delivery__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M8 3.5v4M16 3.5v4M9 14l2.2 2.2L15.5 12"/></svg>
+          </span>
+          <b data-ed="today"></b>
+          {{- 'estimated_delivery.steps.ordered' | t -}}
+        </li>
+        <li>
+          <span class="estimated-delivery__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h8v9H9zM17 10h3l2 3v3h-5M2 9h4M3 12.5h3"/><circle cx="11.5" cy="17.5" r="1.7"/><circle cx="19" cy="17.5" r="1.7"/></svg>
+          </span>
+          <b data-ed="ship"></b>
+          {{- 'estimated_delivery.steps.shipped' | t -}}
+        </li>
+        <li>
+          <span class="estimated-delivery__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v8l8 2.5 8-2.5v-8M12 13.5v8M12 13.5L4 11l-2-3.5L10 5l2 3.5L14 5l8 2.5L20 11z"/></svg>
+          </span>
+          <b data-ed="arrive"></b>
+          {{- 'estimated_delivery.steps.delivered' | t -}}
+        </li>
+      </ol>
+
+      {%- if block.settings.note != 'none' -%}
+        {%- assign note_key = 'estimated_delivery.note_' | append: block.settings.note -%}
+        <p class="estimated-delivery__note">
+          {{ note_key | t: min: settings.ed_production_min, max: settings.ed_production_max }}
+        </p>
+      {%- endif -%}
+    </div>
+  </estimated-delivery>
+{%- endif -%}
+
+{% stylesheet %}
+  .estimated-delivery {
+    --ed-edge: color-mix(in srgb, var(--color-primary) 25%, var(--color-background));
+    --ed-tint: color-mix(in srgb, var(--ed-edge) 25%, transparent);
+    --ed-tint-strong: color-mix(in srgb, var(--ed-edge) 45%, transparent);
+    --ed-transition: background-color var(--animation-speed-medium) var(--ease-out-cubic);
+
+    display: block;
+    min-width: 0;
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-foreground);
+  }
+
+  /* Miejsce przed paskiem polityk (dawniej reguła dla delivery_timer w base.css) */
+  .product-details .group-block-content .estimated-delivery {
+    order: 7;
+  }
+
+  .estimated-delivery:not(:defined) .estimated-delivery__ui,
+  .estimated-delivery:defined .estimated-delivery__fallback {
+    display: none;
+  }
+
+  .estimated-delivery__fallback {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .estimated-delivery :focus-visible,
+  .estimated-delivery__picker label:has(input:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .estimated-delivery__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--gap-xs) var(--gap-lg);
+  }
+
+  .estimated-delivery__title {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .estimated-delivery__date {
+    margin-inline-end: var(--gap-xs);
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--color-primary);
+    white-space: nowrap;
+  }
+
+  .estimated-delivery__region {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--ed-edge);
+    border-radius: var(--style-border-radius-xs);
+    background-color: var(--ed-tint);
+    color: var(--color-foreground);
+    font: inherit;
+    font-size: 14px;
+    text-align: start;
+    cursor: pointer;
+    transition: var(--ed-transition);
+  }
+
+  .estimated-delivery__region:hover {
+    background-color: var(--ed-tint-strong);
+  }
+
+  .estimated-delivery__region:active {
+    transform: translateY(1px);
+  }
+
+  .estimated-delivery__region[aria-expanded='true'] {
+    background-color: transparent;
+  }
+
+  .estimated-delivery__region b {
+    font-weight: 600;
+  }
+
+  .estimated-delivery__region:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .estimated-delivery__region::before {
+    --ed-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background-color: var(--color-primary);
+    -webkit-mask: var(--ed-pin) center / contain no-repeat;
+    mask: var(--ed-pin) center / contain no-repeat;
+  }
+
+  .estimated-delivery__region::after {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 2px;
+    border: solid var(--color-primary);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--animation-speed-medium) var(--ease-out-cubic);
+  }
+
+  .estimated-delivery__region[aria-expanded='true']::after {
+    transform: translateY(1px) rotate(225deg);
+  }
+
+  .estimated-delivery__picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xs);
+    min-width: 0;
+    margin: var(--gap-sm) 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .estimated-delivery__picker[hidden] {
+    display: none;
+  }
+
+  .estimated-delivery__picker legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .estimated-delivery__picker label {
+    position: relative;
+    padding: 8px 16px;
+    border: 1px solid var(--ed-edge);
+    border-radius: var(--style-border-radius-xs);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--ed-transition);
+  }
+
+  .estimated-delivery__picker label:hover {
+    background-color: var(--ed-tint);
+  }
+
+  .estimated-delivery__picker label:active {
+    transform: translateY(1px);
+  }
+
+  .estimated-delivery__picker input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .estimated-delivery__picker label:has(input:checked) {
+    background-color: var(--color-primary-button-background);
+    color: var(--color-primary-button-text);
+  }
+
+  .estimated-delivery__steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: var(--gap-lg) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .estimated-delivery__steps::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 22px;
+    inset-inline: 22px;
+    border-block-start: 1px solid var(--color-primary);
+  }
+
+  .estimated-delivery__steps li {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .estimated-delivery__steps li:nth-child(2) {
+    text-align: center;
+  }
+
+  .estimated-delivery__steps li:last-child {
+    text-align: end;
+  }
+
+  .estimated-delivery__steps b {
+    display: block;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .estimated-delivery__icon {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    margin-block-end: var(--gap-xs);
+    border-radius: var(--style-border-radius-50);
+    background-color: var(--color-primary);
+    color: var(--color-primary-button-text);
+    box-shadow: 0 0 0 14px var(--color-background);
+  }
+
+  .estimated-delivery__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .estimated-delivery__note {
+    margin: var(--gap-sm) 0 0;
+    font-size: 14px;
+    color: var(--color-foreground-muted);
+  }
+
+  @media screen and (max-width: 749px) {
+    .estimated-delivery__date {
+      font-size: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .estimated-delivery__region,
+    .estimated-delivery__region::after,
+    .estimated-delivery__picker label {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Estimated delivery",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "note",
+      "label": "Dopisek o ręcznym wykańczaniu",
+      "options": [
+        {
+          "value": "mini",
+          "label": "Every mini..."
+        },
+        {
+          "value": "order",
+          "label": "Every order..."
+        },
+        {
+          "value": "none",
+          "label": "Brak"
+        }
+      ],
+      "default": "mini"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Estimated delivery"
+    }
+  ]
+}
+{% endschema %}
