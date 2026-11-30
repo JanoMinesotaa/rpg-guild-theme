@@ -2573,5 +2573,78 @@
         "info": "CSS selector for where to attach the icon on mobile view"
       }
     ]
+  },
+  {
+    "name": "Estimated delivery",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Czasy wysyłki"
+      },
+      {
+        "type": "paragraph",
+        "content": "Dni robocze (bez sobót i niedziel). Produkcja liczy się od dnia zamówienia do nadania, przewóz od nadania do doręczenia. Puste pole albo 0 ukrywa blok Estimated delivery i linię w koszyku."
+      },
+      {
+        "type": "number",
+        "id": "ed_production_min",
+        "label": "Produkcja - min",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "ed_production_max",
+        "label": "Produkcja - max",
+        "default": 7
+      },
+      {
+        "type": "number",
+        "id": "ed_eu_min",
+        "label": "Unia Europejska - min",
+        "default": 3
+      },
+      {
+        "type": "number",
+        "id": "ed_eu_max",
+        "label": "Unia Europejska - max",
+        "default": 6
+      },
+      {
+        "type": "number",
+        "id": "ed_us_min",
+        "label": "USA i Kanada - min",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "ed_us_max",
+        "label": "USA i Kanada - max",
+        "default": 14
+      },
+      {
+        "type": "number",
+        "id": "ed_uk_min",
+        "label": "UK i Szwajcaria - min",
+        "default": 7
+      },
+      {
+        "type": "number",
+        "id": "ed_uk_max",
+        "label": "UK i Szwajcaria - max",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "ed_row_min",
+        "label": "Reszta świata - min",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "ed_row_max",
+        "label": "Reszta świata - max",
+        "default": 20
+      }
+    ]
   }
 ]

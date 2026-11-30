@@ -1,0 +1,42 @@
+{%- doc -%}
+  Wypisuje atrybuty data-* dla elementu <estimated-delivery>: region startowy z kraju rynku Shopify,
+  czasy z ustawień motywu (grupa Estimated delivery, dni robocze "min,max") i język strony.
+  Gdy któryś czas jest pusty, zerowy albo min > max, nie wypisuje nic - wywołujący wtedy nie renderuje bloku.
+  Regiony: us (US, CA), uk (GB, CH), eu (27 krajów UE), row (reszta).
+
+  @example
+  {% capture ed_attributes %}{% render 'estimated-delivery-data' %}{% endcapture %}
+  {% if ed_attributes != blank %}<estimated-delivery {{ ed_attributes }}>...</estimated-delivery>{% endif %}
+{%- enddoc -%}
+{%- liquid
+  assign country = localization.country.iso_code | upcase
+  assign eu_countries = 'AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE' | split: ','
+  if country == 'US' or country == 'CA'
+    assign region = 'us'
+  elsif country == 'GB' or country == 'CH'
+    assign region = 'uk'
+  elsif eu_countries contains country
+    assign region = 'eu'
+  else
+    assign region = 'row'
+  endif
+
+  assign valid = true
+  assign attributes = 'data-region="' | append: region | append: '" data-locale="' | append: request.locale.iso_code | append: '"'
+  assign keys = 'production,eu,us,uk,row' | split: ','
+  for key in keys
+    assign min_key = 'ed_' | append: key | append: '_min'
+    assign max_key = 'ed_' | append: key | append: '_max'
+    assign min = settings[min_key]
+    assign max = settings[max_key]
+    if min > 0 and max >= min
+      assign attributes = attributes | append: ' data-' | append: key | append: '="' | append: min | append: ',' | append: max | append: '"'
+    else
+      assign valid = false
+    endif
+  endfor
+
+  if valid
+    echo attributes
+  endif
+-%}
