@@ -1,0 +1,104 @@
+{%- doc -%}
+  Przycisk otwierający okienko z formularzem kontaktowym motywu i linkiem do wgrania plików.
+  Używany w szablonie product.custom-print (Custom DnD Miniatures | Printed to Order).
+  Po wysłaniu formularza strona się przeładowuje - okienko otwiera się samo, żeby było widać komunikat.
+{%- enddoc -%}
+
+<script
+  src="{{ 'dialog.js' | asset_url }}"
+  type="module"
+></script>
+
+<dialog-component
+  class="custom-print-contact spacing-style"
+  style="{% render 'spacing-style', settings: block.settings %}"
+  data-custom-print-contact="{{ block.id }}"
+  {{ block.shopify_attributes }}
+>
+  <button
+    type="button"
+    on:click="/showDialog"
+    class="button custom-print-contact__open"
+  >
+    {{- block.settings.label -}}
+  </button>
+
+  <dialog
+    ref="dialog"
+    class="popup-link__content dialog-modal color-{{ settings.popover_color_scheme }}"
+    scroll-lock
+  >
+    <div class="popup-link__inner custom-print-contact__inner">
+      {% content_for 'block', type: 'text', id: 'intro' %}
+      {% content_for 'block', type: 'contact-form', id: 'form' %}
+      {% content_for 'block', type: 'button', id: 'upload' %}
+    </div>
+    <button
+      ref="closeButton"
+      on:click="/closeDialog"
+      class="button popup-link__close"
+      aria-label="{{ 'accessibility.close_dialog' | t }}"
+    >
+      {{- 'icon-close.svg' | inline_asset_content -}}
+    </button>
+  </dialog>
+</dialog-component>
+
+<script type="module">
+  const el = document.querySelector('[data-custom-print-contact="{{ block.id }}"]');
+  const form = el && el.querySelector('form');
+  if (form && location.hash === '#' + form.id) {
+    customElements.whenDefined('dialog-component').then(() => el.showDialog());
+  }
+</script>
+
+{% stylesheet %}
+  .custom-print-contact__open {
+    width: 100%;
+  }
+
+  .custom-print-contact__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+  }
+
+  .custom-print-contact__inner .contact-form {
+    padding: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Custom print contact",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label",
+      "default": "Write to us"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}
