@@ -12,6 +12,13 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-01
 
+### [poza repo] Filtry na „Miniatures on sale” - 750 produktów ukrytych z kolekcji (1.12, 11:05-11:13 CET)
+
+- **Co:** 750 produktów dostało tag `sale-page-hidden`; smart kolekcja `miniatures-on-sale` dostała drugi warunek (AND) „Product tag is not equal to `sale-page-hidden`”. Kolekcja: 5551 → 4801 produktów. Ceny bez zmian - te produkty dalej mają przecenę -10% i są w innych kolekcjach i wyszukiwarce.
+- **Dlaczego:** Shopify nie pokazuje filtrów w kolekcji powyżej 5000 produktów. Po Akcie III na wyprzedaży było 5551 i filtry zniknęły (pusta ramka po lewej). Wybrane: najstarsze aktywne produkty z -10%, które nigdy się nie sprzedały (dane ShopifyQL, `automation/backups/sprzedane-produkty-2026-12-01.json`), utworzone 30.04-03.10.2024.
+- **Sprawdzone:** EN 4780 produktów i 10 pól filtrów, DE i FR filtry są; tytuł SEO kolekcji nienaruszony.
+- **Jak cofnąć (planowo w styczniu 2027, razem z cenami Aktu III):** `node automation/sale-ukryj.ts --cofnij` (zdejmuje tag z listy `automation/backups/sale-ukryj-lista.json`, przywraca reguły z `automation/backups/sale-ukryj-kolekcja-przed.json`).
+
 ### [poza repo] Ceny aktu III The Long Night (1.12, 00:32-01:26 CET)
 - **Co:** 5531 produktów / 96 244 wariantów przez Admin API (`productVariantsBulkUpdate` produkt po produkcie): -20% kolekcje Wizard 5e, Mystery Box, Terrain (272), -10% figurki i popiersia bez bundli (4999), Elf 5e i Gifts do ceny regularnej (21), produkty B2B ze zdjętą przeceną (239). Rabat liczony od ceny regularnej (`compareAtPrice`). Wynik: 5531 ok, 0 błędów, kontrola 40 losowych produktów zgodna.
 - **Dlaczego lokalnie, a nie Val Town:** zadanie `rpg-guild-ceny-1-11/akt3.ts` o 00:00 dostało `ACCESS_DENIED` na `bulkOperationRunMutation` (token client_credentials nie ma dostępu do masowych mutacji; próba na sucho tego kroku nie testowała). Nic nie zmieniło. Val wyłączony linijką w kodzie, zmianę wykonał `automation/akt3-lokalnie.ts` z identyczną funkcją `plan()` (plan na sucho zgodny co do sztuki).
