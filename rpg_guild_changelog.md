@@ -12,6 +12,11 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-01
 
+### [poza repo] Ceny aktu III The Long Night (1.12, 00:32-01:26 CET)
+- **Co:** 5531 produktów / 96 244 wariantów przez Admin API (`productVariantsBulkUpdate` produkt po produkcie): -20% kolekcje Wizard 5e, Mystery Box, Terrain (272), -10% figurki i popiersia bez bundli (4999), Elf 5e i Gifts do ceny regularnej (21), produkty B2B ze zdjętą przeceną (239). Rabat liczony od ceny regularnej (`compareAtPrice`). Wynik: 5531 ok, 0 błędów, kontrola 40 losowych produktów zgodna.
+- **Dlaczego lokalnie, a nie Val Town:** zadanie `rpg-guild-ceny-1-11/akt3.ts` o 00:00 dostało `ACCESS_DENIED` na `bulkOperationRunMutation` (token client_credentials nie ma dostępu do masowych mutacji; próba na sucho tego kroku nie testowała). Nic nie zmieniło. Val wyłączony linijką w kodzie, zmianę wykonał `automation/akt3-lokalnie.ts` z identyczną funkcją `plan()` (plan na sucho zgodny co do sztuki).
+- **Jak cofnąć:** `automation/backups/akt3-snap.json` (ceny i compareAt sprzed zmiany, per wariant) wgrać z powrotem przez `productVariantsBulkUpdate`. Plan: `automation/backups/akt3-plan.jsonl`.
+
 ### Estimated delivery: własny blok z regionami zamiast aplikacji Delivery Timer
 - **Co:** nowy blok motywu `blocks/estimated-delivery.liquid` + `assets/estimated-delivery.js` + `snippets/estimated-delivery-data.liquid`. Pokazuje datę doręczenia dla regionu (USA & Canada, European Union, UK & Switzerland, Rest of the world): region z kraju klienta (`localization.country`), ręczny wybór zapamiętany w `localStorage` (`rpg-ed-region`). Czasy w dniach roboczych w ustawieniach motywu, grupa "Estimated delivery" (`config/settings_schema.json`): produkcja 5-7, EU 3-6, US 10-14, UK 7-10, reszta 10-20. Linia z datą w koszyku (`snippets/cart-summary.liquid`), zakres zapisywany jako atrybut koszyka `Estimated delivery`. Teksty w `locales/en.default.json`, `de.json`, `fr.json`. Commity `a1a32b2` do `cd7fecb`.
 - **Szablony:** blok aplikacji zamieniony na nowy w `product.json`, `product.custom-print.json`, `product.dnd-terrain.json`, `product.pre-made-terrain-sets.json`, `product.starter-set-terrains.json`, `product.dnd-tiles.json`, `product.mystery-box-product-page.json`, `product.dnd-dice.json`; usunięty bez zamiany w `product.gift-card.json`, `product.gift-card-2.json`, `product.character-sheet.json`.
