@@ -12,6 +12,14 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-01
 
+### Estimated delivery: własny blok z regionami zamiast aplikacji Delivery Timer
+- **Co:** nowy blok motywu `blocks/estimated-delivery.liquid` + `assets/estimated-delivery.js` + `snippets/estimated-delivery-data.liquid`. Pokazuje datę doręczenia dla regionu (USA & Canada, European Union, UK & Switzerland, Rest of the world): region z kraju klienta (`localization.country`), ręczny wybór zapamiętany w `localStorage` (`rpg-ed-region`). Czasy w dniach roboczych w ustawieniach motywu, grupa "Estimated delivery" (`config/settings_schema.json`): produkcja 5-7, EU 3-6, US 10-14, UK 7-10, reszta 10-20. Linia z datą w koszyku (`snippets/cart-summary.liquid`), zakres zapisywany jako atrybut koszyka `Estimated delivery`. Teksty w `locales/en.default.json`, `de.json`, `fr.json`. Commity `a1a32b2` do `cd7fecb`.
+- **Szablony:** blok aplikacji zamieniony na nowy w `product.json`, `product.custom-print.json`, `product.dnd-terrain.json`, `product.pre-made-terrain-sets.json`, `product.starter-set-terrains.json`, `product.dnd-tiles.json`, `product.mystery-box-product-page.json`, `product.dnd-dice.json`; usunięty bez zamiany w `product.gift-card.json`, `product.gift-card-2.json`, `product.character-sheet.json`.
+- **Osadzenie aplikacji:** w `config/settings_data.json` na LIVE osadzenie `delivery-timer/blocks/global_deliverytimer` przełączone na `"disabled": true` (jedna linia, plik pobrany z LIVE tuż przed zmianą). Bez tego aplikacja sama wstawiała stary licznik pod przycisk Add to cart.
+- **Dlaczego:** stary licznik liczył jedną datę dla wszystkich krajów, a czasy przewozu różnią się o ponad tydzień między regionami.
+- **Znane ograniczenia:** po dodaniu do koszyka ze strony innej niż produkt (quick add) linia z datą w szufladzie pojawia się dopiero po przeładowaniu; języki inne niż EN/DE/FR widzą teksty angielskie.
+- **Jak cofnąć:** wgrać na LIVE pliki z kopii `rollback/estimated-delivery-live-2026-12-01/` (18 plików pobranych z LIVE przed zmianą: 11 szablonów produktów, `settings_data.json`, `settings_schema.json`, `cart-summary.liquid`, 3 locale). Nowe pliki bloku mogą zostać, bez szablonów nic ich nie renderuje.
+
 ### Telefon, strony produktów: ukryte pływające serduszko Swym
 - **Co:** `assets/base.css`, zaraz pod regułą `.swym-heart` (safe-area): `@media (max-width: 767px) { body:has(.product-information) .swym-heart { display: none !important } }`. Commit `a231217`, punkt cofnięcia: tag `przed-swym-heart-mobile-pdp`.
 - **Dlaczego:** na telefonie serduszko (`#swym-anchor`, 40x40, lewy dolny róg) zasłaniało lewy brzeg przycisku CTA na karcie produktu. Karta ma własne serduszko pod tytułem.
