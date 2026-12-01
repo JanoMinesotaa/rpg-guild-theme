@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-01
 
+### [poza repo] Brama partnerów: Crippled God przyjmuje zamówienia z UK (1.12, 17:30 CET)
+- **Co:** w `janstarosta/rpg-partner-gateway` (Val Town), plik `partners.ts`: `skipCountries` dla `cg` i `cgshop` zmienione z `["GR", "GB", "US"]` na `["GR", "US"]`. Commit `6899027` w `Partner-App/gateway`.
+- **Dlaczego:** mail Nicka z 30.11: 25.11 Maciej zgodził się tymczasowo robić zamówienia do UK. Wcześniej to ustalenie do nas nie dotarło.
+- **Sprawdzone:** testy 28/28. Przebieg bramy o 16:37 UTC: do CG New weszły Etsy 4250881298, 4256482518 i 4257238440 (Base 166327717, 166327719, 166327723), 0 błędów. Pozostałe 3 zamówienia z UK (Base 165367220, 165367221, 165367223) stoją w statusie „Inne” od 28.11.
+- **Jak cofnąć:** na Val Town przywrócić poprzednią wersję `partners.ts` (wersja 103) albo dopisać z powrotem `"GB"`.
+
 ### [poza repo] Filtry na „Miniatures on sale” - 750 produktów ukrytych z kolekcji (1.12, 11:05-11:13 CET)
 
 - **Co:** 750 produktów dostało tag `sale-page-hidden`; smart kolekcja `miniatures-on-sale` dostała drugi warunek (AND) „Product tag is not equal to `sale-page-hidden`”. Kolekcja: 5551 → 4801 produktów. Ceny bez zmian - te produkty dalej mają przecenę -10% i są w innych kolekcjach i wyszukiwarce.
