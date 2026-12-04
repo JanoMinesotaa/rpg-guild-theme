@@ -218,7 +218,7 @@
                   "settings": {
                     "enable_custom_font": false,
                     "custom_class": "",
-                    "text": "<p>Send us an STL or just an idea. We turn it into a miniature ready to paint.</p><ul><li>STL file: quote almost right away</li><li>No file: send a description and a few references, we model it for you</li><li>You approve the design before we print</li><li>Arrives cleaned and primed</li></ul>",
+                    "text": "<p>Your miniature, made from scratch. Tell us who you want on the table - we design it just for you and bring it to life.</p><ul><li>No file? Describe it, add a few references, we model it from zero</li><li>Already have an STL? You get a quote almost right away</li><li>You approve the design before we print</li><li>Arrives cleaned and primed, ready to paint</li></ul>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",

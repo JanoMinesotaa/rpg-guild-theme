@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-04
 
+### Custom Miniatures: hero i opis v2 - „od zera, na Twoje życzenie” (EN, DE, FR)
+- **Co:** hero (`text_cp_hero` w `templates/product.custom-print.json`) zaczyna się od „Your miniature, made from scratch”; [poza repo] opis produktu przepisany na 4 nagłówki H2 w jednym stylu (Made from scratch / Already have an STL? / What arrives at your door / Price and timing), mniej technicznie. Tłumaczenia DE/FR hero i opisu przez `translationsRegister`. SEO bez zmian (zapis tylko `descriptionHtml`).
+- **Dlaczego:** Jan 4.12 - ma wybrzmieć, że tworzymy figurki od zera na życzenie klienta; nagłówki w opisie były niespójne (H2 + pogrubione wstawki).
+- **Uwaga:** zrzuty Jana ze starym tekstem („40 microns”) i starym widżetem dostawy („Crafting”) były z motywów podglądowych „ED preview 2026-11-30” / „GROW test”, nie z LIVE.
+- **Jak cofnąć:** szablon - `git checkout przed-custom-print-hero-v2-2026-12-04 -- templates/product.custom-print.json` + push `--only`; opis - wersja v1 z wpisu poniżej.
+
 ### Custom Miniatures: nowa komunikacja na stronie produktu (EN, DE, FR)
 - **Co:** strona `custom-dnd-minis-printed-to-order` (szablon `product.custom-print`) mówi teraz o dwóch drogach: masz STL = wycena prawie od razu i wysyłka w 5-7 dni roboczych; nie masz pliku = opis + kilka referencji, modelujemy, akceptujesz projekt, drukujemy i wysyłamy.
   - w repo: `templates/product.custom-print.json` - tekst hero (`text_cp_hero`) i odpowiedź FAQ „Can I request custom miniatures…” (`text_3bfwTT`), push `--only` na LIVE.
