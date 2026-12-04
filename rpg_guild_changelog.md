@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-01
 
+### [poza repo] Brama partnerów: numer przesyłki CG już w Order Desk nie blokuje reszty (4.12, 12:37 CET)
+- **Co:** w `janstarosta/rpg-partner-gateway` (Val Town) `orderdesk.ts`: `addShipment` najpierw czyta numery zamówienia i pomija numer, który już jest. `cgSync.ts`: błąd przy jednym zamówieniu to alarm o tym zamówieniu, pętla idzie dalej. Commit `d361185` w `Partner-App/gateway`.
+- **Dlaczego:** numer Etsy 4236091548 (NZ) wpisany ręcznie w Order Desk 1.12 dawał 400 „Shipment Not Added” i od 3.12 17:39 przerywał cały przebieg. 24 zamówienia w CG Shipped (m.in. Burandt, Base 164720349) stały bez numeru w Order Desk. Jan 4.12: zamówienie z numerem pomijamy i jedziemy dalej.
+- **Sprawdzone:** przebieg 12:38: shipped=25, 0 błędów. Burandt ma `09447563087235`, NZ ma jeden numer, oba w folderze „Closed”.
+- **Jak cofnąć:** na Val Town przywrócić `cgSync.ts` v105 i `orderdesk.ts` v51.
+
 ### [poza repo] Brama partnerów: Crippled God przyjmuje zamówienia z UK (1.12, 17:30 CET)
 - **Co:** w `janstarosta/rpg-partner-gateway` (Val Town), plik `partners.ts`: `skipCountries` dla `cg` i `cgshop` zmienione z `["GR", "GB", "US"]` na `["GR", "US"]`. Commit `6899027` w `Partner-App/gateway`.
 - **Dlaczego:** mail Nicka z 30.11: 25.11 Maciej zgodził się tymczasowo robić zamówienia do UK. Wcześniej to ustalenie do nas nie dotarło.
