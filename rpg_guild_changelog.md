@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-04
 
+### [poza repo] Odinstalowana aplikacja Delivery Timer (LAUNCHTIP)
+- **Co:** aplikacja Delivery Timer odinstalowana w panelu (Ustawienia > Aplikacje), powód „Not using app now”.
+- **Dlaczego:** od 1.12 szacowaną dostawę pokazuje własny blok motywu `blocks/estimated-delivery.liquid`; osadzenie aplikacji było już wyłączone. Jan 4.12 kazał usunąć aplikację. Stary widżet („Crafting”) był widoczny tylko w motywach podglądowych.
+- **Uwaga:** opłaty za użycie z tego okresu mogą jeszcze pojawić się na rachunku 11.12 (komunikat Shopify przy odinstalowaniu).
+- **Jak cofnąć:** zainstalować Delivery Timer ponownie z App Store - ustawienia aplikacji przepadły.
+
 ### [poza repo] Bramy partnerów: wyłącznik i eksport bazy (Etap 0 migracji z Val Town)
 - **Co:** w obu bramach na Val Town (`janstarosta/rpg-partner-gateway`, `janstarosta/model-creator-gateway`) wyłącznik w SQLite (fail closed: nieczytelny = brama nic nie robi), sprawdzany na starcie przebiegu i przy każdym zamówieniu oraz numerze przesyłki. Chronione adresy `/admin/state`, `/admin/mode`, `/admin/export`, zapis startu i końca przebiegu. W MC tryb `forward`: `/v1/*` 1:1 na `gateway.rpgguild.shop`, odpytywanie Base stoi.
   - kod: `Partner-App/gateway` commit b8f0f4e, `Model-Creator/gateway` commit 61cdadb.
