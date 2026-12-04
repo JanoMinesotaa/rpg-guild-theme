@@ -12,6 +12,14 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-04
 
+### [poza repo] Bramy partnerów: wyłącznik i eksport bazy (Etap 0 migracji z Val Town)
+- **Co:** w obu bramach na Val Town (`janstarosta/rpg-partner-gateway`, `janstarosta/model-creator-gateway`) wyłącznik w SQLite (fail closed: nieczytelny = brama nic nie robi), sprawdzany na starcie przebiegu i przy każdym zamówieniu oraz numerze przesyłki. Chronione adresy `/admin/state`, `/admin/mode`, `/admin/export`, zapis startu i końca przebiegu. W MC tryb `forward`: `/v1/*` 1:1 na `gateway.rpgguild.shop`, odpytywanie Base stoi.
+  - kod: `Partner-App/gateway` commit b8f0f4e, `Model-Creator/gateway` commit 61cdadb.
+  - token adresów admin wyliczany z istniejącego sekretu (`TOKEN_KEY` / `CALLBACK_SECRET`), bez nowych zmiennych.
+- **Dlaczego:** od 10.12 Val Town tylko do odczytu; wszystko, co stara brama ma umieć przy przełączeniu na Vercel, musi być wgrane wcześniej (`Partner-App/PLAN-migracja-vercel-2026-12.md`).
+- **Sprawdzone 4.12 19:40-19:43:** obie bramy `/health` 200, ręczny przebieg na nowym kodzie normalny (CG 40/41, Tista 1, 0 błędów), MC przebieg bez błędów, eksport pełny (brama partnerów 74 zamówienia, 3 sklepy; MC 65 zamówień), bez tokenu 401. Test wyłączenia 20:10 (zgoda Jana): off → przebieg „run skipped”, instalacja 503, API MC 503; on → przebieg normalny w obu bramach. Każda brama stała ok. 10 s.
+- **Jak cofnąć:** historia wersji vali - brama partnerów v115, MC v53 (stan sprzed zmiany). Wyłącznik domyślnie `on`.
+
 ### Custom Miniatures: hero i opis v2 - „od zera, na Twoje życzenie” (EN, DE, FR)
 - **Co:** hero (`text_cp_hero` w `templates/product.custom-print.json`) zaczyna się od „Your miniature, made from scratch”; [poza repo] opis produktu przepisany na 4 nagłówki H2 w jednym stylu (Made from scratch / Already have an STL? / What arrives at your door / Price and timing), mniej technicznie. Tłumaczenia DE/FR hero i opisu przez `translationsRegister`. SEO bez zmian (zapis tylko `descriptionHtml`).
 - **Dlaczego:** Jan 4.12 - ma wybrzmieć, że tworzymy figurki od zera na życzenie klienta; nagłówki w opisie były niespójne (H2 + pogrubione wstawki).
