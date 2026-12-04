@@ -10,6 +10,19 @@ Konwencja: najnowsze na górze.
 
 ---
 
+## 2026-12-04
+
+### Custom Miniatures: nowa komunikacja na stronie produktu (EN, DE, FR)
+- **Co:** strona `custom-dnd-minis-printed-to-order` (szablon `product.custom-print`) mówi teraz o dwóch drogach: masz STL = wycena prawie od razu i wysyłka w 5-7 dni roboczych; nie masz pliku = opis + kilka referencji, modelujemy, akceptujesz projekt, drukujemy i wysyłamy.
+  - w repo: `templates/product.custom-print.json` - tekst hero (`text_cp_hero`) i odpowiedź FAQ „Can I request custom miniatures…” (`text_3bfwTT`), push `--only` na LIVE.
+  - [poza repo] opis produktu (body_html) i opis SEO przez `productUpdate`; tłumaczenia DE/FR opisu, SEO i dwóch pól szablonu przez `translationsRegister`.
+- **Dlaczego:** Jan 4.12 - przyjmujemy też zamówienia bez pliku STL (modelujemy po opisie i referencjach). Stary tekst mówił „STL to jedyne, bez czego nie zadziałamy”.
+- **Pułapka:** `productUpdate` z samym `seo.description` wyczyścił `seo.title` (jak `collectionUpdate`). Tytuł przywrócony od razu tym samym brzmieniem, tłumaczenia tytułu DE/FR zarejestrowane ponownie.
+- **Sprawdzone:** strona EN (bez logowania) pokazuje nowy hero, opis, FAQ i SEO; tłumaczenia DE/FR `outdated: false`. Zalogowane konto B2B dostaje 404 na produktach spoza katalogu B2B - to nie błąd tej zmiany.
+- **Jak cofnąć:** szablon - `git checkout przed-custom-print-copy-2026-12-04 -- templates/product.custom-print.json` + push `--only`; produkt - `rollback/custom-print-copy-przed-2026-12-04.json` w folderze projektu (EN/DE/FR stare treści).
+
+---
+
 ## 2026-12-01
 
 ### [poza repo] Brama partnerów: numer przesyłki CG już w Order Desk nie blokuje reszty (4.12, 12:37 CET)

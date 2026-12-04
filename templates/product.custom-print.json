@@ -218,7 +218,7 @@
                   "settings": {
                     "enable_custom_font": false,
                     "custom_class": "",
-                    "text": "<p>Got a character in your head, a file, or a mini you love? We turn it into a miniature you can paint and bring to the table.</p><ul><li>Your hero, villain or pet, made into a mini</li><li>Arrives clean and primed, ready to paint</li><li>Ready to ship in about a week</li><li>You see the price before you pay a thing</li></ul>",
+                    "text": "<p>Send us an STL or just an idea. We turn it into a miniature ready to paint.</p><ul><li>STL file: quote almost right away</li><li>No file: send a description and a few references, we model it for you</li><li>You approve the design before we print</li><li>Arrives cleaned and primed</li></ul>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -3739,7 +3739,7 @@
                       "settings": {
                         "enable_custom_font": false,
                         "custom_class": "c",
-                        "text": "<p>Yes! <strong>We just need a STL file to work with</strong>, which you can buy  from any online artist you like. For this case and any other, please message us first and we will take it from there.</p>",
+                        "text": "<p>Yes. Send an STL for a quick quote, or a description with a few references and we model it for you. You approve the design before we print.</p>",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
