@@ -12,6 +12,12 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-08
 
+### [poza repo] Brama CG: adresy zamówień Etsy z Shippo
+- **Co:** zamówienie z Etsy, które przychodzi do Order Desk bez adresu, dostaje adres z Shippo (Nick podłączył tam Etsy 6.12). Adres wpisany ręcznie w Order Desk ma pierwszeństwo; gdy Shippo nie odpowie, zamówienie czeka jak dotąd. Kod `Partner-App/gateway-vercel/partner/shippo.ts` (commit `6519622`), token w Vercel `CG_SHIPPO_TOKEN`, lokalnie `~/.secrets/cg_shippo.key`.
+- **Dlaczego:** od 1.12 Nick nie dopisywał adresów ręcznie; 17 zamówień Etsy z naszych krajów stało w Order Desk do tygodnia.
+- **Sprawdzone:** testy 44/44, próba na sucho 17 do Base i 12 US/GR pominiętych; przebieg 15:33 utworzył 17 zamówień (Base 167289113-167289130), wszystkie CG New z pełnym adresem.
+- **Jak cofnąć:** `vercel rollback https://rpg-gateway-cm83ajas9-jano-minesota.vercel.app` albo usunąć `shippoTokenEnv` z `partners.ts` i wdrożyć (tag `przed-shippo-20261208`). Utworzone zamówienia zostają w Base.
+
 ### [poza repo] Bramy partnerów przełączone z Val Town na Vercel
 - **Co:** CG (Order Desk), Tista (aplikacja Shopify) i Model-Creator (API) obsługuje od 12:20-12:32 nowa brama `https://gateway.rpgguild.shop` (Vercel `rpg-gateway` + Turso, repo `Partner-App/gateway-vercel`).
   - stara brama partnerów (`janstarosta/rpg-partner-gateway`) przełącznik `off` od 12:20; jej baza (77 zamówień, 3 sklepy) przeniesiona do nowej.
