@@ -10,6 +10,19 @@ Konwencja: najnowsze na górze.
 
 ---
 
+## 2026-12-08
+
+### [poza repo] Bramy partnerów przełączone z Val Town na Vercel
+- **Co:** CG (Order Desk), Tista (aplikacja Shopify) i Model-Creator (API) obsługuje od 12:20-12:32 nowa brama `https://gateway.rpgguild.shop` (Vercel `rpg-gateway` + Turso, repo `Partner-App/gateway-vercel`).
+  - stara brama partnerów (`janstarosta/rpg-partner-gateway`) przełącznik `off` od 12:20; jej baza (77 zamówień, 3 sklepy) przeniesiona do nowej.
+  - webhooki Shopify Tisty i sklepu testowego (po 5) przepięte na `gateway.rpgguild.shop/webhooks/<partner>` (`tools/repoint-webhooks.ts`).
+  - stara brama MC (`janstarosta/model-creator-gateway`) w trybie `forward`: `/v1/*` idzie 1:1 do nowej; baza (65 zamówień) przeniesiona.
+  - alarmy na Slacku #rpg-os; strażnik GitHub Actions `JanoMinesotaa/rpg-gateway-watchdog` co 20 min czyta `/status`.
+- **Dlaczego:** Val Town od 10.12 tylko do odczytu, 10.01.2027 wyłączenie. Przed przełączeniem 48 h trybu cień bez różnic (3 nowe zamówienia, 8 wysyłek, 0 błędów).
+- **Sprawdzone:** pierwszy przebieg 12:33 bez błędów; webhook z poprawnym podpisem 200, ze złym 401; zamówienie T1042-1 identyczne spod starego i nowego adresu MC.
+- **Otwarte:** sklep CG (`cgshop`, kopia testowa) zwraca 403 spoza listy IP aplikacji; od 1.01.2027 lista IP obowiązuje też Tistę i CG, a Vercel nie ma stałego IP - do rozwiązania przed 1.01. Model-Creator zmienia adres do 5.01 (mail po akcepcie Jana).
+- **Jak cofnąć (do 10.01):** nowa brama `tools/admin.sh partner /admin/mode '{"mode":"off"}'`, stara `/admin/mode` `on`; webhooki z powrotem na stary adres tym samym narzędziem (adres w kodzie); MC: stara `on`, nowa `off`. Kopie baz: `~/.secrets/rpg-gateway-backup/`.
+
 ## 2026-12-04
 
 ### [poza repo] Odinstalowana aplikacja Delivery Timer (LAUNCHTIP)
