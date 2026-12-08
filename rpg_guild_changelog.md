@@ -21,6 +21,9 @@ więc klient B2B widział 1-2 figurki. Wspólne kolekcje bez zmian.
 Zakładki B2B wskażą na nie po wgraniu paczki Grow (`grow-b2b/patch_templates.py`); na teście 196657512714 od 08.12.
 Nowe produkty B2B trzeba dodawać też do tych kolekcji (są ręczne, produkty B2B nie mają tagu rasy).
 Cofnięcie: usunąć 4 kolekcje, ID w `grow-b2b/b2b_collections_rollback.json`.
+Zmiana 08.12 (wieczór): sortowanie przestawione na ręczne. Na początku produkty z GIF-em lub wideo (GIF to drugie zdjęcie,
+widoczne po najechaniu na kartę), w dotychczasowej kolejności bestsellerów, potem reszta. Pierwsze 8 w każdej kolekcji ma GIF.
+Nowy produkt B2B z GIF-em trzeba wstawić ręcznie wyżej. Cofnięcie: sortowanie z powrotem na „Bestsellery”.
 
 ### [poza repo] Brama CG: adresy zamówień Etsy z Shippo
 - **Co:** zamówienie z Etsy, które przychodzi do Order Desk bez adresu, dostaje adres z Shippo (Nick podłączył tam Etsy 6.12). Adres wpisany ręcznie w Order Desk ma pierwszeństwo; gdy Shippo nie odpowie, zamówienie czeka jak dotąd. Kod `Partner-App/gateway-vercel/partner/shippo.ts` (commit `6519622`), token w Vercel `CG_SHIPPO_TOKEN`, lokalnie `~/.secrets/cg_shippo.key`.
