@@ -10,6 +10,18 @@ Konwencja: najnowsze na górze.
 
 ---
 
+## 2026-12-09
+
+### [poza repo] Motyw testowy GROW (196657512714): pasek „B2B” i pieczęć B2B
+Tylko motyw testowy, LIVE bez zmian. Wgrane `grow-b2b/deploy_b2b.py`, źródła w `grow-b2b/` (`build_deploy.py`,
+`patch_templates.py`, `theme-new/`).
+- `sections/header-announcements.liquid`: klient B2B widzi w pasku ogłoszeń stały napis „B2B” zamiast przewijanych ogłoszeń.
+- Nowy blok `blocks/b2b-seal.liquid` + `assets/b2b-seal.webp`: pieczęć B2B tylko dla B2B i tylko na komputerze,
+  w sekcji z nagłówkiem „The Guild's most marvelous equipment” (`section_UFRUHm`), zaraz za nagłówkiem;
+  grupa z nagłówkiem ma szerokość „dopasuj”. Położenie i wielkość z edytora.
+Dlaczego: oznaczenie strony dla klientów hurtowych po przejściu na Grow (bez szablonów kontekstowych).
+Cofnięcie: `python3 deploy_b2b.py 196657512714 --rollback backup/196657512714_20261209-120029`.
+
 ## 2026-12-08
 
 ### [poza repo] Kolekcje ras B2B dla zakładek strony głównej
