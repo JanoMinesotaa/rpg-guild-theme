@@ -12,6 +12,15 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-09
 
+### [poza repo] LIVE: paczka B2B pod Grow wgrana (faza 2)
+Wgrane `grow-b2b/deploy_b2b.py 182160195850 --live` po akcepcie fazy 1 na teście (Jan, 09.12.2026):
+sekcje `product-list`, `collection-selector`, `header-announcements` (pasek powitalny B2B EN/DE/FR),
+szablony `index`, `cart`, `collection.all-miniatures`, `page.about-us` (łatki B2B), nowe `blocks/b2b-seal.liquid`
+i `assets/b2b-seal.webp`, tłumaczenia DE/FR. Odczyt kontrolny wszystkich plików OK. Widok publiczny bez zmian
+(komputer + iPhone Safari). Na Advanced klient B2B nadal dostaje szablony kontekstowe, więc pieczęć, ukryta karuzela
+i zakładki ras B2B zadziałają po ich usunięciu (próba generalna); pasek B2B działa od razu.
+Cofnięcie: `python3 deploy_b2b.py 182160195850 --live --rollback backup/182160195850_20261209-132829`.
+
 ### [poza repo] Motyw testowy GROW (196657512714): pasek „B2B” i pieczęć B2B
 Tylko motyw testowy, LIVE bez zmian. Wgrane `grow-b2b/deploy_b2b.py`, źródła w `grow-b2b/` (`build_deploy.py`,
 `patch_templates.py`, `theme-new/`).
