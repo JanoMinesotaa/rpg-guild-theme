@@ -12,6 +12,11 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-09
 
+### [poza repo] Usunięte 3 nieużywane motywy testowe
+`ED preview 2026-11-30` (197440471306), `ALPHA 2026-09-17 - backup przed naprawa linkow` (194190704906),
+`Copy of RPG GUILD theme 2025` (193425342730). Na prośbę Jana, wybór Claude'a. Nieodwracalne.
+Zostają: LIVE, Bloggle (NEVER DELETE), Główny, Główny Redesign 1.0, Horizon, GROW test (do usunięcia po zmianie planu).
+
 ### [poza repo] LIVE: paczka B2B pod Grow wgrana (faza 2)
 Wgrane `grow-b2b/deploy_b2b.py 182160195850 --live` po akcepcie fazy 1 na teście (Jan, 09.12.2026):
 sekcje `product-list`, `collection-selector`, `header-announcements` (pasek powitalny B2B EN/DE/FR),
