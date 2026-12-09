@@ -20,7 +20,7 @@ Tylko motyw testowy, LIVE bez zmian. Wgrane `grow-b2b/deploy_b2b.py`, źródła 
   w sekcji z nagłówkiem „The Guild's most marvelous equipment” (`section_UFRUHm`), zaraz za nagłówkiem;
   grupa z nagłówkiem ma szerokość „dopasuj”. Położenie i wielkość z edytora.
 Dlaczego: oznaczenie strony dla klientów hurtowych po przejściu na Grow (bez szablonów kontekstowych).
-Cofnięcie: `python3 deploy_b2b.py 196657512714 --rollback backup/196657512714_20261209-120029`.
+Cofnięcie: `python3 deploy_b2b.py 196657512714 --rollback backup/196657512714_20261209-114731` (stan przed paskiem B2B; blok pieczęci zostaje na motywie, ale nic go nie używa).
 
 ## 2026-12-08
 
