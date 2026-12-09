@@ -12,6 +12,16 @@ Konwencja: najnowsze na górze.
 
 ## 2026-12-09
 
+### [poza repo] LIVE: usunięte 8 szablonów kontekstowych (faza 3, próba generalna Grow)
+Za zgodą Jana usunięte z motywu LIVE: `templates/index.context.b2b.json`, `templates/index.context.france.json`,
+`templates/cart.context.b2b.json`, `templates/collection.all-miniatures.context.b2b.json`,
+`sections/footer-group.context.b2b.json`, `templates/page.about-us.context.{germany,austria,france}.json`.
+Ich rolę przejęły łatki w zwykłych szablonach (wpis wyżej). Sprawdzone publicznie: sekcje strony głównej FR
+i „O nas” DE/AT/FR bez zmian, widżet mapy ma te same ID co przed (DE/AT 5931706a, FR 20987516);
+strona główna, all-miniatures, koszyk na komputerze i iPhone Safari OK.
+Kopia: `grow-b2b/backup/182160195850_kontekstowe_20261209-133539/`. Cofnięcie: wgrać te pliki z kopii
+(`themeFilesUpsert`, te same nazwy).
+
 ### [poza repo] Usunięte 3 nieużywane motywy testowe
 `ED preview 2026-11-30` (197440471306), `ALPHA 2026-09-17 - backup przed naprawa linkow` (194190704906),
 `Copy of RPG GUILD theme 2025` (193425342730). Na prośbę Jana, wybór Claude'a. Nieodwracalne.
