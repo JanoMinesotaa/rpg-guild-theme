@@ -1,0 +1,173 @@
+{%- doc -%}
+  Pieczęć B2B w hero strony głównej. Widzą ją tylko zalogowani klienci B2B (w edytorze motywu zawsze, żeby dało się
+  ją ustawić). Położenie: obok poprzedniego elementu sekcji (z przesunięciem w px) albo dowolne w % względem obszaru treści sekcji, tylko na komputerze (na telefonie ukryta, Jan 09.12.2026). Obrazek z ustawień, a gdy pusty,
+  assets/b2b-seal.webp (pieczęć „Printed & hand-detailed” z napisem B2B, generator: grow-b2b/seal_b2b.py).
+{%- enddoc -%}
+
+{%- if customer.b2b? or request.design_mode -%}
+  <div
+    class="b2b-seal b2b-seal--{{ block.settings.layer }} b2b-seal--{{ block.settings.placement }}"
+    style="--b2b-seal-top: {{ block.settings.top }}%; --b2b-seal-left: {{ block.settings.left }}%; --b2b-seal-width: {{ block.settings.width }}px; --b2b-seal-x: {{ block.settings.offset_x }}px; --b2b-seal-y: {{ block.settings.offset_y }}px;"
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.image != blank -%}
+      {{ block.settings.image | image_url: width: 400 | image_tag: widths: '120, 160, 240, 320, 400', alt: '' }}
+    {%- else -%}
+      <img src="{{ 'b2b-seal.webp' | asset_url }}" width="400" height="473" alt="" loading="lazy">
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .b2b-seal {
+    display: none;
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .b2b-seal img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .b2b-seal--front {
+    z-index: 2;
+  }
+
+  /* za tekstem: pozostałe bloki sekcji nad pieczęcią (Shopify opakowuje blok w div.shopify-block) */
+  :has(> * > .b2b-seal--behind) > :not(:has(> .b2b-seal)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media screen and (min-width: 750px) {
+    .b2b-seal {
+      display: block;
+      top: var(--b2b-seal-top);
+      left: var(--b2b-seal-left);
+      width: var(--b2b-seal-width);
+    }
+
+    /* obok poprzedniego elementu: w rzędzie sekcji, tuż za nagłówkiem */
+    .b2b-seal--inline {
+      position: relative;
+      top: var(--b2b-seal-y);
+      left: var(--b2b-seal-x);
+      flex-shrink: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pieczęć B2B",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Widoczna tylko dla zalogowanych klientów B2B, tylko na komputerze. W edytorze zawsze."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Obrazek",
+      "info": "Puste = pieczęć B2B z motywu."
+    },
+    {
+      "type": "select",
+      "id": "placement",
+      "label": "Położenie",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Obok poprzedniego elementu"
+        },
+        {
+          "value": "free",
+          "label": "Dowolnie (suwaki od góry i od lewej)"
+        }
+      ],
+      "default": "inline"
+    },
+    {
+      "type": "select",
+      "id": "layer",
+      "label": "Warstwa",
+      "options": [
+        {
+          "value": "behind",
+          "label": "Za tekstem"
+        },
+        {
+          "value": "front",
+          "label": "Nad tekstem"
+        }
+      ],
+      "default": "front"
+    },
+    {
+      "type": "header",
+      "content": "Komputer"
+    },
+    {
+      "type": "range",
+      "id": "offset_x",
+      "label": "Przesunięcie w poziomie",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "info": "Tylko dla „Obok poprzedniego elementu”."
+    },
+    {
+      "type": "range",
+      "id": "offset_y",
+      "label": "Przesunięcie w pionie",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "top",
+      "label": "Od góry",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 46,
+      "info": "Tylko dla „Dowolnie”."
+    },
+    {
+      "type": "range",
+      "id": "left",
+      "label": "Od lewej",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 65,
+      "info": "Tylko dla „Dowolnie”."
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Szerokość",
+      "min": 60,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "default": 130
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pieczęć B2B"
+    }
+  ]
+}
+{% endschema %}
