@@ -1,3 +1,44 @@
+## 2026-12-10 - Paczka konwersji na BigDaddy, poprawka zapisu polskich znakow [poza repo]
+
+**Co:** paczka dla drugiego komputera lezy na BigDaddy w `_KONWERSJA-WEBP`
+(obok `Rendery_RPG`). Dograne 173 mastery, ktorych na dysku nie bylo,
+do `Rendery_RPG/_mastery-dogrywka` (4,2 GB). Zakres manifestu: pelne 3935
+plikow - drugi komputer robi 100%, na Macu nic sie nie konwertuje.
+
+**Znaleziony blad, ktory by to wysypal:** 3709 z 3935 sciezek w manifescie bylo
+zapisanych w rozlozonej formie Unicode (NFD) - "Zwazone" jako "z" + osobny znak
+kropki, bo tak macOS oddaje nazwy z udzialu SMB. Windows oczekuje formy zlozonej
+(NFC) i nie dopasowalby tych folderow. Bez poprawki Janek dostalby ok. 3709
+bledow "brak mastera" po kilku godzinach pracy.
+
+Poprawione na trzy sposoby, zeby to nie wrocilo:
+1. wszystkie sciezki w manifescie zlozone do NFC
+2. nazwy 173 dogranych masterow zamienione na czysty ASCII (dwa pliki mialy
+   znaki spoza ASCII, m.in. "Aidin")
+3. skrypt PowerShell dostal funkcje `Znajdz-Plik`, ktora przy nietrafionej
+   sciezce dopasowuje nazwy katalog po katalogu, porownujac po normalizacji
+
+**Proba wstepna w skrypcie:** przed cala robota skrypt sprawdza piec pierwszych
+wierszy manifestu i zatrzymuje sie z czytelnym komunikatem, jesli ktorys master
+jest niewidoczny. Lepiej stanac na starcie niz po kilku godzinach.
+
+**Niesprawdzone:** skladni skryptu PowerShell nie udalo sie zweryfikowac -
+na Macu nie ma `pwsh`. Pierwsze uruchomienie u Janka jest jednoczesnie
+sprawdzeniem skryptu; dlatego proba wstepna na pieciu plikach.
+
+**Dubel w manifescie, prawidlowy:** produkt 9574295175434 ma DWA wideo z tego
+samego mastera (`TemplarKing_Bear`), wiec manifest ma 3935 wierszy przy 3934
+unikalnych plikach zrodlowych. Oba wideo dostana wlasny WebP.
+
+**Sciezka do BigDaddy w tej sesji:** powloka nie widzi `/Volumes/RPG Guild`,
+ale ten sam dysk jest dostepny pod `/System/Volumes/Data/Volumes/RPG Guild`.
+Skrypt `gify/dograj-mastery-na-bigdaddy.sh` probuje obu.
+
+**Jak cofnac:** usunac z BigDaddy foldery `_KONWERSJA-WEBP`
+i `Rendery_RPG/_mastery-dogrywka`. W sklepie zadnej zmiany.
+
+---
+
 ## 2026-12-10 - Faza 2: decyzja WebP zamiast GIF, narzedzia i podzial pracy [poza repo]
 
 **Co:** zmiana kierunku calej operacji - zamiast GIF-ow robimy animowane WebP.
