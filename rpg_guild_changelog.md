@@ -1,3 +1,40 @@
+## 2026-12-10 - Folder mp4_2_webp: 3935 gotowych plikow na BigDaddy [poza repo]
+
+**Co:** na BigDaddy powstal folder `mp4_2_webp` z 3935 realnymi plikami mp4 do
+przerobienia (44 GB). Kazdy master skopiowany z `Rendery_RPG` od razu pod
+DOCELOWA nazwa - ta sama, pod ktora ma wyjsc WebP, tylko z koncowka .mp4.
+Dzieki temu drugi komputer przerabia caly folder jedna komenda, a nazwy
+wychodza same.
+
+**Dlaczego tak, a nie manifestem:** manifest kazal szukac plikow po calym
+drzewie `Rendery_RPG` i dopasowywac nazwy - to byl ten sam mechanizm, ktory
+wczesniej wysypal sie na polskich znakach (NFD kontra NFC). Zebranie plikow
+w jednym folderze usuwa caly ten problem: nazwy sa teraz czystym ASCII,
+nie ma czego dopasowywac. Manifest skasowany, nie jest juz potrzebny.
+
+**Skrypt przerobiony na tryb folderowy** (`konwertuj-na-webp.ps1`): bierze
+wszystko z `-Zrodlo`, zapisuje pod ta sama nazwa do `-Wyjscie`, pomija to,
+co juz jest. Domyslnie `\\BigDaddyDATA\RPG Guild\mp4_2_webp` ->
+`\\BigDaddyDATA\RPG Guild\_webp-out`.
+
+**Hamulec w skrypcie:** po 20 plikach liczy srednia wage. Ponizej 0,3 MB
+zatrzymuje sie z komunikatem - bez tego nocna konwersja moglaby zrobic 3900
+plikow bez animacji i wyszloby to dopiero rano.
+
+**Sprawdzone:** 3935 plikow w folderze, zero brakow, zero nadmiarowych, zero
+pustych, zero niedokonczonych; trzy losowe pliki przez ffprobe - 1080x1080,
+30 fps, 299 klatek, czyli prawidlowe mastery.
+
+**Niesprawdzone:** skladni PowerShell dalej nie da sie zweryfikowac - na Macu
+nie ma `pwsh`. Stad hamulec po 20 plikach i kontrola wagi.
+
+**Skrypt pomocniczy:** `gify/kopiuj_do_mp4_2_webp.py` (wznawialny, kopiuje pod
+nazwa tymczasowa i zmienia ja dopiero po udanym zapisie).
+
+**Jak cofnac:** usunac z BigDaddy folder `mp4_2_webp`. W sklepie zadnej zmiany.
+
+---
+
 ## 2026-12-10 - Paczka konwersji na BigDaddy, poprawka zapisu polskich znakow [poza repo]
 
 **Co:** paczka dla drugiego komputera lezy na BigDaddy w `_KONWERSJA-WEBP`
