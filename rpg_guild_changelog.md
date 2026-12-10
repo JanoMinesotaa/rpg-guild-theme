@@ -1,3 +1,56 @@
+## 2026-12-10 - Faza 2: decyzja WebP zamiast GIF, narzedzia i podzial pracy [poza repo]
+
+**Co:** zmiana kierunku calej operacji - zamiast GIF-ow robimy animowane WebP.
+Zbudowane narzedzia, rozpisany podzial pracy na dwa komputery. W sklepie nic
+nie zmienione poza testem na produkcie Aura (wpis wyzej).
+
+**Decyzje Jana, 10.12.2026:**
+- format: animowany WebP (zastepuje wczesniejsza regule "zawsze GIF, nigdy WebP")
+- 511 px, 24 fps, quality 70, metoda kompresji 5, 5 sekund, petla bez konca
+- 44 osierocone obrotowki (filmy niepodpiete do zadnego produktu): do usuniecia
+- 3 darmowe gratisy (Free Potion, Random Free Miniature, FREE Mini of the Month):
+  zostaja na wideo mimo zerowego przychodu
+- 233 produkty bez rozpoznanego mastera: pomijamy, zostaja na wideo
+
+**Rachunek limitu po tych decyzjach:** 747 (sprzedaz 4+) + 34 marketingowe
++ 233 pominiete = 1014 przy limicie 1000. Czternascie za duzo. Do zamkniecia
+przed przelaczeniem planu: podniesienie progu z 4 na 5 sztuk. Zrzucenie calego
+poziomu "4 sztuki" daje 847 z 1000, zapas 153.
+
+**Zakres konwersji:** 3935 plikow (3911 DO_ZROBIENIA + 24 DO_SPRAWDZENIA).
+Srednia waga wyjscia zmierzona na 210 plikach: 1,41 MB (od 0,95 do 2,35).
+Calosc ok. 5,4 GB.
+
+**Podzial pracy (decyzja Jana):**
+- drugi komputer (Windows, dostep do BigDaddy): 3581 plikow, paczka
+  `gify/do-konwersji-na-drugim-kompie/` - skrypt PowerShell, manifest, instrukcja
+- ten Mac: 144 pliki, ktorych master jest tylko w kopii lokalnej
+- zrobione przed podzialem: 210 plikow
+
+**Nowe narzedzia:**
+- `gify/mp4_na_webp.py` - konwersja na Macu, pamieta postep w arkuszu,
+  pliki powstaja pod nazwa tymczasowa (przerwanie nie zostawia pliku udajacego
+  gotowy)
+- `gify/wgraj_na_shopify.py` - masowa podmiana na sklepie. Kolejnosc wymuszona
+  w kodzie: wgraj WebP -> czekaj na READY -> przestaw na pozycje wideo ->
+  DOPIERO wtedy usun wideo. Blad na dowolnym z pierwszych trzech krokow zostawia
+  wideo nietkniete. Tryb `--bez-usuwania` na pierwsza partie, `--partia N`
+  na porcje, obsluga limitu zapytan Shopify (THROTTLED) z odczekaniem.
+- `gify/KONWERSJA-wideo-na-webp.csv` - arkusz sledzenia, kolumny `gif_*`
+  przemianowane na `webp_*`, 4168 wierszy, nazwy plikow wyjsciowych nadane
+  z gory wszystkim 3935 wierszom (Shopify bierze nazwe z pliku i pokazuje ja
+  w adresie CDN, wiec musi byc ustalona po obu stronach)
+
+**Nazewnictwo plikow:** z tytulu produktu, np.
+`artificer-5e-dnd-artificer-human-miniature.webp`. Przy powtorzeniu tytulu
+doklejane szesc ostatnich cyfr product_id.
+
+**Jak cofnac:** nic do cofania - zadnej zmiany w sklepie. Pliki robocze
+w `/Users/janstarosta/Downloads/mp4 to gif converter/webp-out/` (230 plikow,
+325 MB) do skasowania po zakonczeniu calej operacji.
+
+---
+
 ## 2026-12-10 - TEST animowany WebP zamiast GIF-a, produkt Aura `[poza repo]`
 
 **Co:** na produkcie *5e Rogue | DnD Rogue Assasin Ranger Miniature*
