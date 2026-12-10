@@ -1,3 +1,98 @@
+## 2026-12-10 - TEST animowany WebP zamiast GIF-a, produkt Aura `[poza repo]`
+
+**Co:** na produkcie *5e Rogue | DnD Rogue Assasin Ranger Miniature*
+(`gid://shopify/Product/8580401103114`, `/products/5e-rogue-assasin-ranger-miniature`)
+DODANY animowany WebP jako dziewiate medium. Nic nie usuniete, wideo
+`Aura_converted.mp4` (`39802641449226`) zostaje na pozycji 2.
+
+- dodane: `aura-test-511px.webp`, media ID `51879053459722`, 511x511, 120 klatek,
+  24 fps, 42 ms na klatke, petla bez konca, 1,20 MB, mimeType `image/webp`
+- stan sprzed testu: `gify/test-shopify/aura-przed-testem.txt`
+
+**Dlaczego:** decyzja Jana z 10.12.2026 - zamiast GIF-ow robimy animowane WebP.
+Trzeba bylo sprawdzic, czy Shopify w ogole przyjmuje animowany WebP jako medium
+produktu i co z nim robi CDN.
+
+**Co pokazal test:**
+1. Shopify przyjmuje animowany WebP jako `MediaImage`. Status READY, animacja
+   w calosci (120 klatek, petla 0).
+2. **Przegladarka dostaje plik 1:1, bez przeliczenia** - 1 261 690 B wobec
+   1 261 646 B zrodla. Dla GIF-a Shopify przeliczal (2,97 MB -> 0,55 MB WebP);
+   dla WebP przepuszcza zrodlo.
+3. **Shopify nigdy nie powieksza.** Motyw prosi w `srcset` o `width=1350`
+   i `width=1024` - oba zwracaja zrodlowe 511 px. Czyli szerokosc pliku
+   zrodlowego decyduje o tym, co widzi klient.
+4. **Zmniejszanie pogarsza wage.** `width=450` zwraca 1,78 MB, czyli WIECEJ niz
+   zrodlo 511 px. Przeliczanie animacji przez CDN Shopify jest nieoplacalne -
+   lepiej wgrywac dokladnie te szerokosc, ktora ma trafic do klienta.
+5. **Przegladarka bez WebP dostaje GIF 4,61 MB** (Shopify konwertuje w locie).
+   Dotyczy tylko bardzo starych przegladarek.
+6. **Strona pobiera plik DWA razy** - `width=1350` dla galerii glownej
+   i `width=1024` dla miniatury, to dwa rozne adresy, wiec 2 x 1,20 MB
+   na jedno wejscie na karte produktu. To samo dzialo sie przy GIF-ie,
+   ale przy ciezszym pliku kosztuje wiecej.
+
+**Krzywa wagi** (Aura, 511 px, quality 70, 5 s): 8 fps 0,41 MB · 12 fps 0,60 MB ·
+16 fps 0,80 MB · 20 fps 1,00 MB · 24 fps 1,20 MB. Liniowo, ok. 10 kB na klatke.
+Dla porownania GIF 511 px 8 fps 256 kolorow wazyl 3,6-3,9 MB w zrodle
+i 0,55 MB po przeliczeniu przez Shopify - czyli WebP przy 8 fps jest lzejszy
+NA STRONIE i ma pelna palete zamiast 256 kolorow.
+
+**Dlugosc 5 s potwierdzona:** master z BigDaddy ma 9,97 s i 299 klatek, ale to
+DWA pelne obroty - klatka z 0 s i z 5 s sa takie same. Ciecie do 5 s nie gubi nic.
+
+**Narzedzie:** `gify/test-shopify/shopify_media.py` (dopisana obsluga zmiennej
+`RPG_PID`, zeby dalo sie wskazac inny produkt niz Oliphant). Konwersja:
+ffmpeg wyciaga klatki PNG, `img2webp -lossy -q 70 -m 6 -d 42 -loop 0` sklada
+animacje. Uwaga: ffmpeg z Homebrew na tym Macu NIE ma kodera `libwebp`,
+wiec skrypt Jana w PowerShellu (`-c:v libwebp`) nie zadziala tu bez przebudowy
+ffmpega - stad droga przez `img2webp` z pakietu `webp`.
+
+**Jak cofnac:** usunac medium `51879053459722`
+(`RPG_PID="gid://shopify/Product/8580401103114" python3 gify/test-shopify/shopify_media.py usun gid://shopify/MediaImage/51879053459722`).
+Zdjecia i wideo produktu nietkniete, wiec po usunieciu produkt wraca do stanu
+z `aura-przed-testem.txt`.
+
+---
+
+## 2026-12-10 - Faza 2 wideo→GIF: listy produktów i arkusz śledzenia [poza repo]
+
+**Co:** Przygotowane listy do masowej konwersji filmów produktowych na GIF-y
+(zejście z planu Advanced na Grow). Żadna zmiana w sklepie nie została wykonana -
+to na razie tylko odczyty i pliki CSV w `gify/`.
+
+**Gdzie:** `gify/wideo-ZOSTAJE-2026-12-10.csv`, `gify/wideo-DO-KONWERSJI-2026-12-10.csv`,
+`gify/KONWERSJA-wideo-na-gif.csv` (arkusz śledzenia), `gify/KONWERSJA-brak-masterow.csv`,
+`gify/wideo-nieproduktowe-2026-12-09.csv`.
+
+**Dlaczego:** Limit planu Grow to 1000 filmów i modeli 3D razem. Stan sklepu:
+4988 filmów w Plikach, z czego 4910 wisi na produktach (4920 odwołań na 4915
+produktach; 10 plików współdzielonych) i 78 nieproduktowych (34 marketingowe
++ 44 osierocone obrotówki).
+
+**Przyjęty próg (decyzja Jana, 10.12.2026):** film zostaje na produktach, które
+sprzedały **4 lub więcej sztuk**. Rankowanie po sztukach, nie po przychodzie.
+Powód progu, nie liczby: sprzedaż jest skrajnie płaska (pozycja 900 rankingu =
+3 sztuki, pozycja 1500 = 2 sztuki), więc cięcie na konkretnej liczbie byłoby losowe.
+- zostaje: 749 produktów = 747 plików
+- do konwersji: 4166 produktów = 4163 pliki
+- po akcji: 747 + 34 marketingowe = 781 przy limicie 1000, zapas 219
+
+**Dopasowanie do masterów MP4** (BigDaddy `/Volumes/RPG Guild/Rendery_RPG`, 5548 plików
++ lokalna kopia 2209): 3911 DO_ZROBIENIA, 24 DO_SPRAWDZENIA (kilka masterów pod tą samą
+nazwą, np. `Krasnoludy_3` vs `Krasnoludy_3_V2`), 233 BRAK_MASTERA (157 z nazwą
+z masowego importu `107811_db5_33878_<uuid>`, 76 z czytelną nazwą bez pliku na dysku).
+Dopasowanie trójstopniowe: nazwa pliku → SKU → SKU wariantu. Skrypt:
+`/private/tmp/.../scratchpad/dopasuj.py` (do przeniesienia do repo przed startem konwersji).
+
+**Jak cofnąć:** nic do cofania - same pliki CSV, zero zmian w sklepie.
+
+**Uwaga na przyszłość:** usunięcie wideo produktowego jest nieodwracalne (po ponownym
+wgraniu nowe media ID i nowe adresy CDN). Kolejność na każdym produkcie musi być:
+wgraj GIF → sprawdź → dopiero usuń wideo. Mastery trzymamy do końca całej operacji.
+Po akcji obowiązuje reguła: nowy produkt domyślnie dostaje GIF, film tylko gdy wypycha
+z listy słabiej sprzedający się produkt.
+
 # Dziennik zmian - motyw RPG Guild
 
 Motyw `RPG GUILD theme 2025`, ID `182160195850`, sklep `rpg-guild.myshopify.com`.
@@ -7,6 +102,44 @@ i **jak cofnąć**. Zmiany wykonane poza repozytorium - przez Admin API, MCP alb
 ręcznie w panelu Shopify - są oznaczone `[poza repo]`, bo nie ma po nich commita.
 
 Konwencja: najnowsze na górze.
+
+---
+
+## 2026-12-09 - TEST GIF zamiast wideo, produkt Oliphant `[poza repo]`
+
+**Co:** na produkcie *Oliphant 5e | DnD Elephant Gladiator* (`gid://shopify/Product/9694385537290`,
+`/products/gladiator-oliphant-5e-warrior-miniature`) zdjęte wideo, w jego miejsce
+wgrany animowany GIF.
+
+- usunięte: wideo `Achilles_converted.mp4`, media ID `42729622438154`, było na pozycji 2
+- dodane: `oliphant-test-511px.gif`, media ID `51872374259978`, 511x511, 40 klatek, 5 s, 2,97 MB
+- GIF ustawiony na pozycję 2, alt przeniesiony z wideo bez zmian
+- pozostałe 7 obrazów i ich kolejność nietknięte
+
+**Dlaczego:** test przed projektem podmiany wideo na GIF-y. Sklep przekroczył limit
+5000 wideo na Shopify, co trzyma go na planie Advanced; animowane obrazy zwalniają ten limit.
+Test sprawdza, jak GIF wygląda i waży na żywej karcie produktu.
+
+**Co pokazał test:** animacja przechodzi przez CDN Shopify bez szwanku (40 klatek,
+120-130 ms, pętla bez końca). Shopify sam serwuje ten GIF przeglądarkom jako
+**animowany WebP o wadze 0,55 MB** zamiast 2,97 MB - czyli lżej niż wideo, które
+zastąpił (1,59 MB). Plik GIF zostaje tylko plikiem źródłowym w Shopify.
+
+**Jak cofnąć:** wgrać `gify/test-shopify/PRZYWROC-oliphant-original.mp4` jako wideo
+produktu, przestawić na pozycję 2, usunąć medium `51872374259978`. Stan sprzed zmiany
+w `gify/test-shopify/oliphant-przed-testem.json`. Narzędzie: `gify/test-shopify/shopify_media.py`.
+Uwaga: ponowne wgranie tworzy NOWE media ID i nowe adresy CDN - stare nie wracają.
+
+**Status:** ZAKOŃCZONE I COFNIĘTE 2026-12-09. Wideo wróciło na produkt
+(`gid://shopify/Video/51872579944714`, plik `Achilles_converted.mp4`), GIF testowy usunięty,
+kolejność mediów jak przed testem. Sprawdzone pole po polu: długość 5,010 s, 1080x1080,
+1,45 MB, 4 wersje odtwarzania, alt i nazwa pliku identyczne.
+
+Uwaga dla dewelopera: wideo ma NOWE media ID i nowe adresy CDN - stare
+(`42729622438154`) nie wróciło i nie wróci. Jeśli gdziekolwiek w motywie, metapolach
+albo integracjach było zapisane na sztywno stare ID wideo, trzeba je podmienić.
+Przy okazji: aplikacja client_credentials nie ma `write_files`, więc nazwy pliku nie
+da się poprawić przez `fileUpdate` - nazwę ustawia się nazwą wysyłanego pliku.
 
 ---
 
