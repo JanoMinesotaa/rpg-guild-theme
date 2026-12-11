@@ -1,3 +1,16 @@
+## 2026-12-11 - Tista: zamówienia prosto do grupy TistaMinis, alarm „zwykłe Wysłane” [poza repo]
+
+**Co:**
+- Base, grupa TistaMinis: statusy przemianowane na `Tista New` (384299), `Tista In progress` (384300), `Tista Shipped` (384301), dodane `Tista Braki` (388827), `Tista Ready` (388828), `Tista Spakowane` (388829). Nazwa pełna (dla kupującego) bez zmian.
+- Brama (`Partner-App/gateway-vercel`, commity `c1a05f0`, `a0b5fa7`): nowe zamówienia Tisty trafiają od razu do `Tista New` zamiast do „Nowe zamówienia”. Tracking wraca do Tisty po `Tista Shipped`, jak dotąd.
+- Nowy alarm na Slacku: zamówienie partnera (Tista, CG) w zwykłym „Wysłane” (143850) - numer przesyłki wtedy nie wraca do partnera.
+
+**Dlaczego:** zamówienie Tisty #285920 (Base 165863165) szło zwykłą ścieżką produkcji i 10.12 Dymitr ręcznie przeniósł je do grupy TistaMinis (historia statusów w Base: API → Nowe zamówienia 28.11, potem tylko Dymitr; żadnej automatyzacji). Decyzja Jana: Tista ma działać jak CG, z własną grupą od pierwszej minuty.
+
+**Test:** 5 symulacji na sklepie testowym podpiętym na chwilę pod statusy Tisty (#1009, #1010): wejście do Tista New, przejście przez statusy produkcji bez zmian w Shopify, Tista Shipped → tracking w Shopify (Fulfilled), zwykłe Wysłane → alarm i brak trackingu, dwa zamówienia naraz bez duplikatów. Kopie testowe w koszu Base, w bramie `cancelled`. Testy 44/44.
+
+**Jak cofnąć:** `vercel promote https://rpg-gateway-36wgg8xg9-jano-minesota.vercel.app` (stan przed zmianą Tisty, z alarmem) albo `https://rpg-gateway-7i6heh0ru-jano-minesota.vercel.app` (sprzed całej zmiany); tag `przed-tista-grupa-20261211`. Stare nazwy statusów: `~/.secrets/rpg-gateway-backup/base-statusy-tista-przed-20261211.txt`.
+
 ## 2026-12-10 - Folder mp4_2_webp: 3935 gotowych plikow na BigDaddy [poza repo]
 
 **Co:** na BigDaddy powstal folder `mp4_2_webp` z 3935 realnymi plikami mp4 do
