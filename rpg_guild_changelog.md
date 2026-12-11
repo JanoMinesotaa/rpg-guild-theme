@@ -1,3 +1,29 @@
+## 2026-12-11 - Partia 20: wideo wymienione na animowany WebP [poza repo]
+
+**Co:** 20 produktow przeszlo pelna podmiane - WebP wgrany na pozycje wideo,
+wideo skasowane z produktu i z Plikow sklepu. 20 z 20, zero bledow, 2,3 minuty.
+Razem z proba na jednym produkcie zrobione 21, zostaje 3914.
+
+**Sprawdzenie (nie z dziennika skryptu, tylko z API i ze strony):**
+- 21 z 21 produktow: zero wideo w mediach, nasz WebP na pozycji 2,
+- 21 skasowanych wideo sprawdzone po ID - zadne juz nie istnieje,
+- trzy losowe strony na zywo: WebP jest, zadnego tagu `video` nie ma.
+
+**Falszywy alarm, zeby nie szukac drugi raz:** wyszukiwanie w Plikach po
+nazwie `Mattias_converted` oddaje dwa inne wideo. To nie resztka po
+kasowaniu - Shopify szuka po slowach, wiec lapie wszystkie pliki z czlonem
+`converted` (tu: Fighter Human Cavalier i Paladin bust, oba dalej na swoich
+produktach, czekaja w kolejce). Sprawdzanie po ID jest wiarygodne, po nazwie nie.
+
+**Podobnie z miniaturkami:** na stronie produktu zostaja adresy
+`*.thumbnail.0000000000.jpg`, ale naleza do karuzeli „You may also like",
+czyli do innych produktow, ktore wciaz maja wideo. W galerii produktu ich nie ma.
+
+**Tempo:** ok. 7 s na produkt. Dla 3914 pozostalych to ok. 7-8 godzin.
+
+**Jak cofnac:** nijak, kasowanie pliku jest nieodwracalne. Wykaz zrobionych
+produktow: `gify/KONWERSJA-wideo-na-webp.csv`, kolumna `wideo_usuniete`.
+
 ## 2026-12-11 - Kasowanie wideo: fileDelete zamiast productDeleteMedia, uprawnienie write_files [poza repo]
 
 **Co:** wideo produktowe kasujemy teraz komenda `fileDelete`, a nie
