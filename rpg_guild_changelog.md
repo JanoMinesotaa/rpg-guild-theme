@@ -1,3 +1,13 @@
+## 2026-12-11 - Alarmy na Slacku: wyjaśnienie „Po ludzku” w wątku [poza repo]
+
+**Co:** pod każdym alarmem bramy na #rpg-os aplikacja odpisuje w wątku trzema prostymi zdaniami: co się stało, czym grozi, co zrobić. 12 rodzajów alarmów, teksty stałe (bez AI) w `Partner-App/gateway-vercel/partner/explain.ts`, test pilnuje, że każdy alarm ma wyjaśnienie z 3 zdań. Commit `dd1423e`.
+
+**Slack:** aplikacja „RPG Gateway Alarmy” dostała uprawnienie `chat:write`, ponownie zainstalowana na #rpg-os i dodana do kanału (kanał prywatny, `/invite` było zablokowane, poszło przez Szczegóły kanału → Agents & apps). Klucz bota w `~/.secrets/rpg-gateway-slack-bot.env` i w Vercel (`SLACK_BOT_TOKEN`, `SLACK_ALARM_CHANNEL`). Gdy bot zawiedzie, alarm idzie starym webhookiem.
+
+**Test:** alarm testowy „TEST - Zamówienie #1010 (tista) …” 11.12 11:08 na #rpg-os, wątek z wyjaśnieniem się pojawił.
+
+**Jak cofnąć:** `vercel promote https://rpg-gateway-6t135985i-jano-minesota.vercel.app`; tag `przed-alarmy-po-ludzku-20261211`.
+
 ## 2026-12-11 - Proba na jednym produkcie: animowany WebP obok wideo [poza repo]
 
 **Co:** `Sunrise Maidens_E` (5e Paladin | DnD Female Paladin Oath of Devotion
