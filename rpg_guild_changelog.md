@@ -1,3 +1,29 @@
+## 2026-12-11 - Kasowanie wideo: fileDelete zamiast productDeleteMedia, uprawnienie write_files [poza repo]
+
+**Co:** wideo produktowe kasujemy teraz komenda `fileDelete`, a nie
+`productDeleteMedia`. Powod: `productDeleteMedia` zdejmowalo wideo tylko
+z produktu, a plik zostawal w Plikach sklepu (Content > Files) i dalej
+zajmowal miejsce. `fileDelete` kasuje plik i sam czysci wszystkie odwolania
+do niego, wiec z produktu znika przy okazji. Jedna komenda zamiast dwoch.
+
+**Uprawnienia:** aplikacja **Price Manager** (`gid://shopify/App/429956104193`,
+handle `price-manager-42`) dostala `read_files` i `write_files`. Wersja
+`price-manager-3` wydana 11.12 w Dev Dashboard. UWAGA na przyszlosc: samo
+wydanie wersji NIE wystarcza - sklep dalej mial stare uprawnienia. Trzeba
+otworzyc aplikacje w panelu (Ustawienia > Aplikacje > Price Manager >
+Open app) i na ekranie „needs access to: Files" kliknac **Update**. Dopiero
+wtedy `access_scopes.json` pokazuje nowe zakresy. Kod SMS wpisuje Jan.
+
+**Pierwsze kasowanie na zywo:** produkt 9691090747658 (`Sunrise Maidens_E`).
+Wideo `gid://shopify/Video/42615944282378` skasowane. Produkt mial 9 media,
+ma 8; WebP zostal na pozycji 2, dokladnie tam, gdzie bylo wideo. Wyszukanie
+pliku w Plikach po nazwie: 0 wynikow. Na zywej stronie WebP jest, zadnego
+tagu `video` nie ma. Arkusz: `wideo_usuniete=tak`, zostaje 3934 produkty.
+
+**Jak cofnac:** nijak. Skasowanie pliku w Shopify jest nieodwracalne, a po
+ponownym wgraniu master dostaje nowe media ID i nowy adres CDN. Masterem
+tego wideo jest mp4 na BigDaddy - dyskow na komputerze nie ruszamy.
+
 ## 2026-12-11 - Alarmy na Slacku: wyjaśnienie „Po ludzku” w wątku [poza repo]
 
 **Co:** pod każdym alarmem bramy na #rpg-os aplikacja odpisuje w wątku trzema prostymi zdaniami: co się stało, czym grozi, co zrobić. 12 rodzajów alarmów, teksty stałe (bez AI) w `Partner-App/gateway-vercel/partner/explain.ts`, test pilnuje, że każdy alarm ma wyjaśnienie z 3 zdań. Commit `dd1423e`.
