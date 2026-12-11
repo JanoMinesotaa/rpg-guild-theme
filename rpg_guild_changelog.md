@@ -1,3 +1,34 @@
+## 2026-12-11 - Proba na jednym produkcie: animowany WebP obok wideo [poza repo]
+
+**Co:** `Sunrise Maidens_E` (5e Paladin | DnD Female Paladin Oath of Devotion
+Miniature, produkt 9691090747658) dostal animowany WebP
+`5e-paladin-dnd-female-paladin-oath-of-devotion-miniature.webp` (media
+51889117856010) na pozycji 2, czyli dokladnie tam, gdzie stalo wideo. Wideo
+42615944282378 ZOSTALO - zjechalo na pozycje 3. Tryb `--bez-usuwania`, wiec
+na produkcie sa teraz oba.
+
+**Dlaczego:** pierwsza proba calego mechanizmu na zywym sklepie przed masowa
+podmiana 3935 produktow. Usuniecie wideo jest nieodwracalne, wiec najpierw
+sprawdzamy sam przebieg: wgranie, status READY, przestawienie pozycji.
+
+**Pliki zrodlowe:** `output animated webp` w folderze projektu (iCloud),
+3935 plikow, 6,12 GB, nazwa w nazwe zgodne z arkuszem
+`gify/KONWERSJA-wideo-na-webp.csv` - zero brakow, zero nadmiarowych.
+Kazdy 511x511, 120 klatek, mediana 1,56 MB.
+
+**Test (playwright-cli, Chromium 1280 i WebKit iPhone 15):** WebP stoi na
+pozycji 2 galerii, animacja gra w obu silnikach, obraz ostry. Shopify nie
+przekodowuje animowanego WebP - przy naglowku `Accept: image/webp` oddaje
+oryginal 1,50 MB ze 120 klatkami, niezaleznie od `&width=720/1350`.
+Klientom bez obslugi WebP CDN podaje animowanego GIF-a 3,04 MB
+(`source-type: image/webp`, `content-type: image/gif`) - dotyczy to tylko
+bardzo starych przegladarek.
+
+**Jak cofnac:** skasowac media 51889117856010 z produktu 9691090747658
+(`productDeleteMedia`). Wideo nietkniete, wiec nie ma czego odtwarzac.
+Zrzuty: `gify/proba-1-produkt/live-webp.png` (desktop),
+`live-strona-iphone.png` (iPhone).
+
 ## 2026-12-11 - Tista: zamówienia prosto do grupy TistaMinis, alarm „zwykłe Wysłane” [poza repo]
 
 **Co:**
