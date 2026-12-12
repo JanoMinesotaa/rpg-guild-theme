@@ -1,3 +1,23 @@
+## 2026-12-12 - Limit Grow: kolejne 80 wideo na animowany WebP (zrodlo: wideo z Shopify) [poza repo]
+
+**Co:** 80 produktow z grupy BRAK_MASTERA (0-1 sprzedanych sztuk, najnizszy przychod,
+tylko 5-sekundowe obroty) - wideo zastapione animowanym WebP tym samym procesem co 3935
+wczesniej (WebP na pozycje wideo, dopiero potem fileDelete). Zrodlem jest wlasne wideo
+produktu pobrane z Shopify (1080x1080), bo mastera na BigDaddy brak.
+
+**Dlaczego:** limit planu Grow = 1000 wideo. Bylo 1055. Decyzja Jana 12.12: 78 wideo
+bez produktu (banery, rolki, UGC) ZOSTAJA, zamiast tego 80 kolejnych produktow na WebP.
+Cel: ok. 975 wideo, zapas ok. 25.
+
+**Pominiete:** 15-sekundowe filmy reklamowe (np. Dungeon Blocks) - to nie obroty, ciecie
+zepsuloby przekaz.
+
+**Gdzie:** `gify/z-shopify-80/` (`przerob_80.py`, `kolejka.json`, `przebieg.log`),
+arkusz `gify/KONWERSJA-wideo-na-webp.csv` (uwagi: "Grow 12.12"). Pobrane MP4 zostaja
+w `gify/z-shopify-80/mp4/` jako kopia skasowanych wideo.
+
+---
+
 ## 2026-12-12 - Wideo produktowe wymienione na animowany WebP: 3935 produktow [poza repo]
 
 **Co zrobione:** na 3935 produktach wideo zastapione animowanym WebP (511x511,
