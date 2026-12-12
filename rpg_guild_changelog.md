@@ -1,3 +1,45 @@
+## 2026-12-12 - Wideo produktowe wymienione na animowany WebP: 3935 produktow [poza repo]
+
+**Co zrobione:** na 3935 produktach wideo zastapione animowanym WebP (511x511,
+120 klatek, 24 fps, petla). Plik wgrany na pozycje wideo, wideo skasowane
+z produktu i z Plikow sklepu. Przebieg: 20 tur po 200 produktow, 11-12.12,
+ok. 7 s na produkt. Zostaje 233 produkty ze statusem BRAK_MASTERA - nie bylo
+z czego zrobic animacji, maja swoje wideo dalej i nikt ich nie ruszal.
+
+**Sprawdzenie koncowe (pytany Shopify, nie dziennik skryptu):**
+- 3935 / 3935 produktow: zero wideo w mediach, nasz WebP na produkcie,
+- 0 skasowanych wideo wciaz istniejacych (sprawdzane po ID, nie po nazwie),
+- 19 produktow mialo animacje poza pozycja 2 (tam stalo wideo) - wszystkie
+  wyrownane na pozycje 2, potwierdzone po przestawieniu,
+- cztery strony na zywo w Chromium i WebKit (iPhone 15): animacja laduje sie
+  (naturalna szerokosc 484, na ekranie 576), zero tagow `video`.
+
+**Pulapki, ktore kosztowaly czas - zeby nie szukac drugi raz:**
+
+1. `socket.timeout` w Pythonie 3.9 NIE jest `TimeoutError`. Lapanka na
+   `(URLError, TimeoutError)` go przepuszczala i zerwane polaczenie ubijalo
+   caly przebieg zamiast odlozyc jeden produkt. Teraz lapane razem z `OSError`.
+2. Po zerwaniu w polowie produktu plik bywa juz wgrany, a arkusz jeszcze nie
+   zapisany (zapis co 10). Skrypt sprawdza teraz, czy nasz WebP juz jest na
+   produkcie, i uzywa go zamiast wgrywac druga kopie.
+3. `fileDelete` kasuje plik ze WSZYSTKICH produktow, ktore go uzywaja. Dwa
+   filmy byly wspoldzielone przez produkt zwykly i jego blizniaka B2B - po
+   skasowaniu przy pierwszym drugi zostawal bez wideo i bez animacji. Oba
+   (Eryial-b2b, Giant Infernal Skull) wgrane recznie.
+4. `fileDelete` z komunikatem "does not exist" to nie blad: lista mediow
+   produktu bywa o sekunde starsza niz stan Plikow. Liczone jako sukces.
+5. `productReorderMedia` dziala asynchronicznie - odczyt zaraz po przestawieniu
+   pokazuje stara pozycje. Sprawdzac po kilkunastu sekundach.
+6. Wyszukiwanie w Plikach po nazwie lapie obce pliki ze wspolnym slowem
+   (np. `converted`). Do weryfikacji kasowania uzywac ID, nie nazwy.
+
+**Narzedzia:** `gify/wgraj_na_shopify.py` (wgrywanie i kasowanie),
+`gify/sprawdz_partie.py` (audyt - pyta Shopify o kazdy produkt osobno),
+`gify/KONWERSJA-wideo-na-webp.csv` (wykaz, kolumna `wideo_usuniete`).
+
+**Jak cofnac:** nijak. Kasowanie pliku w Shopify jest nieodwracalne, a mastery
+mp4 leza na BigDaddy (dyskow na komputerze w tym projekcie nie ruszamy).
+
 ## 2026-12-11 - Partia 20: wideo wymienione na animowany WebP [poza repo]
 
 **Co:** 20 produktow przeszlo pelna podmiane - WebP wgrany na pozycje wideo,
