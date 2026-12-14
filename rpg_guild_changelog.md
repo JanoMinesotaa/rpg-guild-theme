@@ -1,3 +1,9 @@
+## 2026-12-15 - Pliki Shopify: 2 obrazy do maili Custom Bundle (edrone) [poza repo]
+
+**Co:** do Plikow sklepu wgrane `ln-hero-bundle-dec2.jpg` (hero maila 21 „Build your party”) i `ln-party-young-red-dragon.jpg` (smok w mailu 20). Tylko pliki w Content > Files, nic na stronie sie nie zmienia. Maile wyeksportowane do `Black Friday 2026/11-edrone/maile/akt3-grudzien/`.
+
+**Jak cofnac:** usunac oba pliki w Content > Files (maile przestana pokazywac te obrazy).
+
 ## 2026-12-14 - Brama CG: „MINI OF THE MONTH” bez SKU przechodzi jako BONUS [poza repo]
 
 **Co:** zamówienie CG z pozycją bez SKU o nazwie dokładnie „MINI OF THE MONTH” (płatna dokładka z koszyka w sklepie CG, ich produkt, nie nasz) wchodzi do Base. Pozycja dostaje SKU `CG-MOTM`, nazwę „MINI OF THE MONTH (BONUS)”, cenę z zamówienia, a komentarz zamówienia dopisek „| BONUS: Mini of the Month”. Figurkę wybiera magazyn. Każda inna pozycja bez SKU (także „FREE Mini of the Month” czy „MINI OF THE MONTH - Wolf”) dalej zatrzymuje zamówienie z alarmem `missing_sku`. Decyzja Jana 14.12. Kod `Partner-App/gateway-vercel/partner/cg.ts`, commity `171d069`, `87024b4`, testy 48/48.
