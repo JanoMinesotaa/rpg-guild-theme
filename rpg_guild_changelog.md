@@ -1,3 +1,13 @@
+## 2026-12-14 - Brama CG: „MINI OF THE MONTH” bez SKU przechodzi jako BONUS [poza repo]
+
+**Co:** zamówienie CG z pozycją bez SKU o nazwie dokładnie „MINI OF THE MONTH” (płatna dokładka z koszyka w sklepie CG, ich produkt, nie nasz) wchodzi do Base. Pozycja dostaje SKU `CG-MOTM`, nazwę „MINI OF THE MONTH (BONUS)”, cenę z zamówienia, a komentarz zamówienia dopisek „| BONUS: Mini of the Month”. Figurkę wybiera magazyn. Każda inna pozycja bez SKU (także „FREE Mini of the Month” czy „MINI OF THE MONTH - Wolf”) dalej zatrzymuje zamówienie z alarmem `missing_sku`. Decyzja Jana 14.12. Kod `Partner-App/gateway-vercel/partner/cg.ts`, commity `171d069`, `87024b4`, testy 48/48.
+
+**Powód:** #6054 (Hiszpania, 10.12) stało od 4 dni na `missing_sku` przez tę jedną pozycję.
+
+**Test:** wdrożenie `rpg-gateway-hfkjo7ue9` 16:15; przebieg 16:18 wpuścił #6054 do Base (168277508, status CG New), pozycja BONUS i dopisek w komentarzu na miejscu.
+
+**Jak cofnąć:** `vercel promote https://rpg-gateway-a5kmr6wvv-jano-minesota.vercel.app`; tag `przed-motm-bonus-20261214`.
+
 ## 2026-12-14 - Zamowiona zmiana planu Advanced -> Grow (od 10.01.2027) [poza repo]
 
 **Co:** Jan w panelu dodal konto wyplat Shopify Payments w EUR (dotad jedno konto w USD)
