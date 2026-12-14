@@ -1,3 +1,15 @@
+## 2026-12-14 - Zamowiona zmiana planu Advanced -> Grow (od 10.01.2027) [poza repo]
+
+**Co:** Jan w panelu dodal konto wyplat Shopify Payments w EUR (dotad jedno konto w USD)
+i zamowil zmiane planu na Grow, platnosc miesieczna. Plan zmienia sie z koncem okresu
+rozliczeniowego, 10.01.2027; do tego dnia sklep dziala na Advanced.
+
+**Dlaczego EUR:** Grow pozwala na jedno konto wyplat w walucie lokalnej (EUR albo PLN),
+bez USD. Sprzedaz 12 mies.: ok. 44% USD, 37% EUR, 16% inne, 3% PLN; oplata za
+przeliczenie 2% -> EUR ok. 1040 USD/rok, PLN ok. 1580 USD/rok.
+
+**Po 10.01:** znikaja Paczkomaty InPost z kasy (swiadomie), limit 1000 wideo (jest 975).
+
 ## 2026-12-12 - Limit Grow: kolejne 80 wideo na animowany WebP (zrodlo: wideo z Shopify) [poza repo]
 
 **Co:** 80 produktow z grupy BRAK_MASTERA (0-1 sprzedanych sztuk, najnizszy przychod,
