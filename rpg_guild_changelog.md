@@ -1,3 +1,8 @@
+## 2026-12-16 - Plik ln-hero-xmas5.png w Plikach sklepu [poza repo]
+
+- Co: hero maila 23 ze śniegiem o połowę bardziej przezroczystym (MediaImage 51953042718986). ln-hero-xmas4.png już nieużywane.
+- Jak cofnąć: usunąć plik w Ustawienia > Pliki.
+
 ## 2026-12-16 - Plik ln-hero-xmas4.png w Plikach sklepu [poza repo]
 
 - Co: hero maila 23 - większa figurka, większy tekst, mocniejszy śnieg (MediaImage 51953002217738). ln-hero-xmas3.png już nieużywane.
