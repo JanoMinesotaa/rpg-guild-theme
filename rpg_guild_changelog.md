@@ -1,3 +1,8 @@
+## 2026-12-16 - Plik ln-hero-misprints-gift-b2.jpg w Plikach sklepu [poza repo]
+
+- Co: wgrane zdjęcie hero do maila 22 (Box of Misprints, edrone), gid://shopify/MediaImage/51952243671306.
+- Jak cofnąć: usunąć plik w Ustawienia > Pliki (mail po wysyłce straci wtedy obrazek).
+
 ## 2026-12-16 - Kod rabatowy MISPRINTS: darmowy Box of Misprints dla subskrybentów [poza repo]
 
 **Co:** nowy kod `MISPRINTS` (rabat z kodem, ID `gid://shopify/DiscountCodeNode/1646366294282`). Daje 50 USD zniżki na Box of Misprints, naliczane raz na zamówienie i tylko na to pudełko. Kwota pokrywa jedno pudełko na każdym rynku (najdroższe PL: 167 zł, ok. 46 USD), więc jedno pudełko jest za darmo. Przy dwóch pudełkach płaci się za drugie pomniejszone o resztę. Jedno użycie na klienta, dla wszystkich kupujących, łączy się z rabatami na produkty, na zamówienie i na wysyłkę. Ważny od 16.12.2026 00:00 do 01.01.2027 14:00 (czas polski). Wysyłkę klient płaci, chyba że dobije próg darmowej dostawy innymi produktami (pudełko po rabacie nie wlicza się do progu). Kod pod maile edrone Act III (#3 i #5 z planu grudnia). Decyzja Jana 16.12.
