@@ -1,3 +1,8 @@
+## 2026-12-16 - Plik ln-hero-xmas4.png w Plikach sklepu [poza repo]
+
+- Co: hero maila 23 - większa figurka, większy tekst, mocniejszy śnieg (MediaImage 51953002217738). ln-hero-xmas3.png już nieużywane.
+- Jak cofnąć: usunąć plik w Ustawienia > Pliki.
+
 ## 2026-12-16 - Plik ln-hero-xmas3.png w Plikach sklepu [poza repo]
 
 - Co: hero maila 23 na szablonie hero Mini of the Month (tytuł i podtytuł od lewej, linie X, tarcza i pieczęć w rogu, goblin zamiast wilka, śnieg). MediaImage 51952976363786. ln-hero-xmas.png, ln-hero-xmas-d.png i ln-hero-xmas2.png już nieużywane.
