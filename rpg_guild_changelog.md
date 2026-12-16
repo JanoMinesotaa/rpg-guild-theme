@@ -1,3 +1,8 @@
+## 2026-12-16 - 5 plików do maila świątecznego 23 w Plikach sklepu [poza repo]
+
+- Co: wgrane grafiki do maila 23 (życzenia świąteczne, edrone): xmas-hero.png (malowany goblin, MediaImage 51952660250890), xmas-torn-top.png (51952660381962), xmas-torn-bottom.png (51952661430538), xmas-team-a2.jpg (51952661463306), xmas-team-b2.jpg (51952661528842).
+- Jak cofnąć: usunąć pliki w Ustawienia > Pliki (mail po wysyłce straci wtedy obrazki).
+
 ## 2026-12-16 - Plik ln-hero-misprints-gift-b2.jpg w Plikach sklepu [poza repo]
 
 - Co: wgrane zdjęcie hero do maila 22 (Box of Misprints, edrone), gid://shopify/MediaImage/51952243671306.
