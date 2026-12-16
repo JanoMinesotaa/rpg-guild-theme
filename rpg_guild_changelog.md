@@ -1,3 +1,8 @@
+## 2026-12-16 - Plik xmas-hero-body2.png w Plikach sklepu [poza repo]
+
+- Co: hero maila 23 złożone od nowa na jednolitym bordo #570E0E (MediaImage 51952931832074), żeby nie było widać prostokąta na szerokim ekranie. xmas-hero-body.jpg i xmas-hero.png już nieużywane.
+- Jak cofnąć: usunąć plik w Ustawienia > Pliki.
+
 ## 2026-12-16 - Pliki xmas-torn-top-cr.png i xmas-torn-bottom-cr.png w Plikach sklepu [poza repo]
 
 - Co: darte krawędzie maila 23 z pełnym kremowym tłem zamiast przezroczystego (MediaImage 51952827957514, 51952829563146). Stare xmas-torn-top/bottom.png już nieużywane.
