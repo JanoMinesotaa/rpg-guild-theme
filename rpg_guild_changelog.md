@@ -1,3 +1,8 @@
+## 2026-12-16 - Pliki xmas-torn-top-cr.png i xmas-torn-bottom-cr.png w Plikach sklepu [poza repo]
+
+- Co: darte krawędzie maila 23 z pełnym kremowym tłem zamiast przezroczystego (MediaImage 51952827957514, 51952829563146). Stare xmas-torn-top/bottom.png już nieużywane.
+- Jak cofnąć: usunąć pliki w Ustawienia > Pliki.
+
 ## 2026-12-16 - Plik xmas-hero-body.jpg w Plikach sklepu [poza repo]
 
 - Co: hero maila 23 bez dartych krawędzi (MediaImage 51952774152458), żeby hero i darcia szły na całą szerokość okna.
