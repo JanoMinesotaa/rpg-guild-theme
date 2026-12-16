@@ -1,3 +1,8 @@
+## 2026-12-16 - Pliki ln-hero-xmas.png i ln-hero-xmas-d.png w Plikach sklepu [poza repo]
+
+- Co: nowe hero maila 23 (pion na telefon, poziom na szeroki ekran; MediaImage 51952949002506, 51952949166346): napisy i figurka na środku, śnieg na całej powierzchni, tarcza i pieczęć na dolnej krawędzi. xmas-hero-body2.png już nieużywane.
+- Jak cofnąć: usunąć pliki w Ustawienia > Pliki.
+
 ## 2026-12-16 - Plik xmas-hero-body2.png w Plikach sklepu [poza repo]
 
 - Co: hero maila 23 złożone od nowa na jednolitym bordo #570E0E (MediaImage 51952931832074), żeby nie było widać prostokąta na szerokim ekranie. xmas-hero-body.jpg i xmas-hero.png już nieużywane.
