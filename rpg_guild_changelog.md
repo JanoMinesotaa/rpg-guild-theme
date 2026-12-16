@@ -1,3 +1,8 @@
+## 2026-12-16 - Plik xmas-hero-body.jpg w Plikach sklepu [poza repo]
+
+- Co: hero maila 23 bez dartych krawędzi (MediaImage 51952774152458), żeby hero i darcia szły na całą szerokość okna.
+- Jak cofnąć: usunąć plik w Ustawienia > Pliki (mail po wysyłce straci wtedy obrazek).
+
 ## 2026-12-16 - 5 plików do maila świątecznego 23 w Plikach sklepu [poza repo]
 
 - Co: wgrane grafiki do maila 23 (życzenia świąteczne, edrone): xmas-hero.png (malowany goblin, MediaImage 51952660250890), xmas-torn-top.png (51952660381962), xmas-torn-bottom.png (51952661430538), xmas-team-a2.jpg (51952661463306), xmas-team-b2.jpg (51952661528842).
