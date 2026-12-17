@@ -1,3 +1,15 @@
+## 2026-12-17 - Szybkość stron produktu: wdrożone na LIVE
+
+**Co:** na LIVE (#182160195850) wgrane `blocks/_product-media-gallery.liquid` i `snippets/product-media.liquid` w wersji przetestowanej na kopii (commit `c19daf6`): pierwsze zdjęcie galerii z wysokim priorytetem, zamknięte okno powiększenia nie pobiera zdjęć. Ikona d20 `icon-footer-asset.svg` (MediaImage 46068764246282) podmieniona w miejscu przez `fileUpdate` na wersję 6 KB - ta sama nazwa pliku, więc stopka i ok. 104 szablony dostały ją bez zmian w szablonach.
+
+**Sprawdzone na LIVE:** ikona 5 KB zamiast 637 KB (dwa razy na stronie), okno powiększenia pobiera 1 z 16 zdjęć zamiast 8, główne zdjęcie ma `fetchpriority=high`, strona 7,0 MB zamiast ok. 8,2 MB.
+
+**Jak cofnąć:**
+- pliki Liquid: `git checkout przed-lcp-galeria-2026-12-17 -- blocks/_product-media-gallery.liquid snippets/product-media.liquid` i push `--only` tych dwóch plików (kopie też w `automation/backups/2026-12-17-lcp/live-przed-wdrozeniem/`),
+- ikona: `fileUpdate` na MediaImage 46068764246282 ze staged uploadem pliku `automation/backups/2026-12-17-lcp/live-przed-wdrozeniem/icon-footer-asset.svg` (1,76 MB), nazwa `icon-footer-asset.svg`.
+
+**Do sprzątnięcia:** motyw testowy #198190891274 i plik `icon-footer-asset-lite.svg` (po OK Jana).
+
 ## 2026-12-17 - Szybkość stron produktu: test na kopii motywu (LIVE bez zmian)
 
 **Co:** nowa kopia LIVE „LCP test 2026-12-17 (kopia LIVE)” (#198190891274), na niej:
