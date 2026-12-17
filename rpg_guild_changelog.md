@@ -1,3 +1,11 @@
+## 2026-12-17 - Brama partnerów na GitHubie, spięta z Vercelem [poza repo]
+
+**Co:** kod bramy (`Partner-App/gateway-vercel`) jest w prywatnym repo `JanoMinesotaa/rpg-gateway` razem z historią i tagami cofnięcia. Projekt Vercela `rpg-gateway` jest połączony z tym repo: push na `main` wdraża produkcję, każda inna gałąź daje podgląd na osobnym adresie. Aplikacja Vercela na GitHubie dostała dostęp do tego repo (Settings → Installations → Vercel). Autor commitów w repo ustawiony na adres konta Vercela, bo inaczej Vercel blokuje wdrożenie.
+
+**Test:** gałąź `test-polaczenia-vercel` (pusty commit) zbudowała podgląd `rpg-gateway-dsyedxxw9` (Ready). Produkcja bez zmian (`rpg-gateway-hfkjo7ue9`). Gałąź testowa została na GitHubie do usunięcia ręcznie.
+
+**Jak cofnąć:** Vercel → rpg-gateway → Settings → Git → Disconnect; wdrażanie dalej działa z Maca przez `vercel deploy --prod`.
+
 ## 2026-12-16 - Plik ln-hero-xmas5.png w Plikach sklepu [poza repo]
 
 - Co: hero maila 23 ze śniegiem o połowę bardziej przezroczystym (MediaImage 51953042718986). ln-hero-xmas4.png już nieużywane.
