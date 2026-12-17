@@ -6,6 +6,7 @@
   @param {string} [widths] - Image widths for responsive images.
   @param {string} [sizes] - Image sizes for responsive images.
   @param {string} [loading] - The loading attribute for the image.
+  @param {string} [fetchpriority] - The fetchpriority attribute for the main image (e.g. 'high' for the LCP image).
   @param {object} [block] - The block object.
   @param {object} [section] - The section object.
   @param {object} [selected_product] - The currently selected product.
@@ -35,6 +36,7 @@
       alt: media.alt,
       sizes: sizes,
       loading: loading,
+      fetchpriority: fetchpriority,
       class: 'product-media__image',
       transitionToProduct: settings.transition_to_main_product,
       data_max_resolution: high_res_url

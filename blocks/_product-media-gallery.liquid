@@ -137,7 +137,12 @@
   {% capture slides %}
     {% for media in sorted_media %}
       {% capture children %}
-        {%- render 'product-media', media: media -%}
+        {%- comment -%} LCP: pierwsze zdjecie z wysokim priorytetem {%- endcomment -%}
+        {%- if forloop.first -%}
+          {%- render 'product-media', media: media, loading: 'eager', fetchpriority: 'high' -%}
+        {%- else -%}
+          {%- render 'product-media', media: media -%}
+        {%- endif -%}
       {% endcapture %}
       {% capture class %}
         product-media-container product-media-container--{{ media.media_type }}{% if block.settings.constrain_to_viewport %} constrain-height{% endif %}{% if block.settings.aspect_ratio != 'adapt' %} media-fit{% endif %}{% if block.settings.zoom %} product-media-container--zoomable{% endif %}
@@ -234,7 +239,11 @@
               <span class="visually-hidden">{{ 'actions.open_image_in_full_screen' | t }}</span>
             </button>
           {%- endif -%}
-          {%- render 'product-media', media: media -%}
+          {%- if forloop.first -%}
+            {%- render 'product-media', media: media, loading: 'eager', fetchpriority: 'high' -%}
+          {%- else -%}
+            {%- render 'product-media', media: media -%}
+          {%- endif -%}
         </li>
       {% endfor %}
     </ul>
@@ -319,10 +328,11 @@
             >
               {% if media.media_type == 'image' %}
                 <drag-zoom-wrapper class="product-media__drag-zoom-wrapper">
-                  {%- render 'product-media', media: media -%}
+                  {%- comment -%} LCP: zamkniete okno powiekszenia nie pobiera zdjec {%- endcomment -%}
+                  {%- render 'product-media', media: media, loading: 'lazy' -%}
                 </drag-zoom-wrapper>
               {% else %}
-                {%- render 'product-media', media: media -%}
+                {%- render 'product-media', media: media, loading: 'lazy' -%}
               {% endif %}
             </li>
           {%- endfor -%}
