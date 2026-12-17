@@ -1,3 +1,19 @@
+## 2026-12-17 - Szybkość stron produktu: test na kopii motywu (LIVE bez zmian)
+
+**Co:** nowa kopia LIVE „LCP test 2026-12-17 (kopia LIVE)” (#198190891274), na niej:
+- `blocks/_product-media-gallery.liquid`: pierwsze zdjęcie galerii `loading: eager` + `fetchpriority: high`; zdjęcia w zamkniętym oknie powiększenia `loading: lazy` (wcześniej pobierały się od razu, drugi komplet zdjęć).
+- `snippets/product-media.liquid`: nowy parametr `fetchpriority` dla głównego zdjęcia.
+- Ikona d20 `icon-footer-asset.svg` (1,76 MB, 2741 ścieżek, 637 KB po kompresji) - nowy plik `icon-footer-asset-lite.svg` (6 KB, ten sam rysunek jako obraz w SVG, MediaImage 51971721527562). Na kopii podpięty w `sections/footer-group.json` i `templates/product.json`. Oryginalny plik bez zmian.
+- Próbowane i cofnięte: leniwe ładowanie dalszych slajdów galerii - w Safari na iPhonie drugi slajd się nie wczytywał.
+
+**Wynik (General Skeleton, komputer, łącze 12 Mb/s, 3 pomiary):** LCP 1,5-2,4 s zamiast 3,1-3,7 s; strona 2,8-6,5 MB zamiast 8,1-8,3 MB. Powiększenie, galeria i ikony działają (Chromium i WebKit iPhone 15).
+
+**Pliki:** `automation/backups/2026-12-17-lcp/` (przed/, po/, ikona, zrzuty).
+
+**Na LIVE (po zgodzie):** pliki Liquid jak w po/; ikonę lepiej podmienić w samym pliku `icon-footer-asset.svg` (używa go stopka i ok. 104 szablony), zamiast zmieniać odwołania w szablonach.
+
+**Jak cofnąć:** usunąć motyw #198190891274 i plik icon-footer-asset-lite.svg w Ustawienia > Pliki.
+
 ## 2026-12-17 - Brama partnerów na GitHubie, spięta z Vercelem [poza repo]
 
 **Co:** kod bramy (`Partner-App/gateway-vercel`) jest w prywatnym repo `JanoMinesotaa/rpg-gateway` razem z historią i tagami cofnięcia. Projekt Vercela `rpg-gateway` jest połączony z tym repo: push na `main` wdraża produkcję, każda inna gałąź daje podgląd na osobnym adresie. Aplikacja Vercela na GitHubie dostała dostęp do tego repo (Settings → Installations → Vercel). Autor commitów w repo ustawiony na adres konta Vercela, bo inaczej Vercel blokuje wdrożenie.
