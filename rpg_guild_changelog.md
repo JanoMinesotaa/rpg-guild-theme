@@ -8,7 +8,7 @@
 - pliki Liquid: `git checkout przed-lcp-galeria-2026-12-17 -- blocks/_product-media-gallery.liquid snippets/product-media.liquid` i push `--only` tych dwóch plików (kopie też w `automation/backups/2026-12-17-lcp/live-przed-wdrozeniem/`),
 - ikona: `fileUpdate` na MediaImage 46068764246282 ze staged uploadem pliku `automation/backups/2026-12-17-lcp/live-przed-wdrozeniem/icon-footer-asset.svg` (1,76 MB), nazwa `icon-footer-asset.svg`.
 
-**Do sprzątnięcia:** motyw testowy #198190891274 i plik `icon-footer-asset-lite.svg` (po OK Jana).
+**Posprzątane (17.12, OK Jana):** motyw testowy #198190891274 usunięty, plik `icon-footer-asset-lite.svg` (MediaImage 51971721527562) usunięty.
 
 ## 2026-12-17 - Szybkość stron produktu: test na kopii motywu (LIVE bez zmian)
 
