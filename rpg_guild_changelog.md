@@ -1,3 +1,15 @@
+## 2026-12-22 - Szybkość strony produktu: test Clarity na kopii motywu (LIVE bez zmian)
+
+**Co:** kopia LIVE „Clarity test 2026-12-22 (kopia LIVE)” (#198381043978), na niej wyłączone osadzenia Microsoft Clarity (clarity_js, brandAgents_js) w `config/settings_data.json`. Pomiar: Google PageSpeed, telefon, Tiamat, po 3 przebiegi.
+
+**Wynik:**
+- z Clarity: wynik 40 / 44 / 36, TBT 1060 / 750 / 1480 ms, LCP 7,2-7,4 s
+- bez osadzeń Clarity: wynik 57 / 50 / 35, TBT 270 / 490 / 2140 ms, LCP 6,7-7,4 s
+- Clarity ładuje się dalej przez piksel w Customer Events (ustawienie sklepu, nie motywu) - w 2 z 3 przebiegów „bez” nadal 8,6-13,6 s wymuszonego przeliczania układu. Jedyny przebieg całkiem bez Clarity: wynik 50, TBT 490 ms.
+- Wniosek: Clarity spowalnia reakcję strony (TBT, u klientów INP 362 ms), nie LCP. LCP w pomiarze Google ok. 7 s ma inną przyczynę (u klientów LCP 1,9 s).
+
+**Jak cofnąć:** usunąć motyw #198381043978.
+
 ## 2026-12-22 - edrone: śledzenie przez osadzenie aplikacji (App embed) [panel]
 
 **Co:** w edytorze LIVE (#182160195850) włączone osadzenie „Tracking and onsite (edrone)” (`shopify://apps/edrone/blocks/edrone-embed/...`), ustawienie „Wait for cookie consent” zostało domyślne (ładuje od razu, jak dotąd). Powód: Shopify od 1.03.2027 przestaje ładować skrypty dodane przez ScriptTag (`asyncLoad`), a edrone ładował się tylko tak (2 wpisy `edrone_shopify.js`). Lokalny `config/settings_data.json` podmieniony na wersję z LIVE po zmianie.
