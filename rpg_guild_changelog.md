@@ -1,3 +1,14 @@
+## 2026-12-22 - LCP strony produktu: test aplikacji na kopii (LIVE bez zmian)
+
+**Co:** kopia LIVE #198386286858 (usunięta po teście), PageSpeed telefon, Tiamat. Kolejno wyłączane osadzenia: Progressify (A), + Easy Bundle (B), + Molin AI (C).
+- LIVE bez Clarity: LCP 7,3 s, wynik 59-67
+- A: LCP 7,4 s, wynik 61 | B: LCP 6,7 s, wynik 52 | C: LCP 6,8 s, wynik 52
+- Rozkład LCP (C): TTFB 800 ms, opóźnienie 100 ms, ładowanie 210 ms, render 220 ms.
+
+**Wniosek:** aplikacje nie są przyczyną LCP w laboratorium; 6,7-7,4 s to symulacja wolnego 4G przy stronie 4,3 MB (21 arkuszy CSS, ok. 1 s blokady stylów, 388 KB skryptu płatności Shopify, Molin 313 KB, Common Ninja 167 KB). U klientów LCP 1,9 s - zaliczony. Synchroniczne skrypty w head: Easy Bundle (gift-box-builder, 3 szt.) i Swym (swym-consent-manager) - wstawiają je osadzenia aplikacji, nie motyw.
+
+**Jak cofnąć:** nic do cofania, LIVE nie był zmieniany.
+
 ## 2026-12-22 - Clarity: sprzątanie śladów + usunięta kopia testowa [CLI]
 
 **Co:** z `config/settings_data.json` (LIVE #182160195850) usunięte 2 martwe bloki osadzeń Microsoft Clarity (clarity_js, brandAgents_js) - zostały po odinstalowaniu jako wyłączone. Wgrane `--only config/settings_data.json`. Usunięta kopia motywu „Clarity test 2026-12-22” (#198381043978). W motywie nie ma już żadnego odwołania do Clarity (słowo „clarity” w opisach kolekcji mind-flayer, lizardfolk, demon to zwykły tekst).
