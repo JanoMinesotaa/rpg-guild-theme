@@ -1,3 +1,11 @@
+## 2026-12-22 - Microsoft Clarity odinstalowany ze sklepu [panel]
+
+**Co:** Ustawienia > Aplikacje > Microsoft Clarity > Uninstall (decyzja Jana). Razem z aplikacją zniknął jej piksel z Customer events. Przed odinstalowaniem pobrany panel Clarity z 30 dni: `automation/backups/clarity-eksport-20261222/` (PDF + CSV). Projekt Clarity y7fbxwg35x zostaje na koncie contact@rpgguild.shop (clarity.microsoft.com); Shopify w ciągu 48 h prosi Microsoft o usunięcie danych osobowych klientów, więc stare nagrania mogą zniknąć.
+
+**Sprawdzone na LIVE:** w HTML 0 wystąpień clarity.ms i y7fbxwg35x. PageSpeed, telefon, Tiamat, 2 przebiegi: wynik 59 / 67 (przed: 34-44), TBT 400 / 130 ms (przed: 750-2260), Speed Index 4,8 s (przed: 16-19 s), Style & Layout 7,3 s (przed: 18-22 s). LCP bez zmian 7,3 s - ma inną przyczynę.
+
+**Jak cofnąć:** zainstalować Microsoft Clarity z App Store, podłączyć istniejący projekt y7fbxwg35x, włączyć oba osadzenia w edytorze motywu.
+
 ## 2026-12-22 - Microsoft Clarity: osadzenia wyłączone na LIVE [panel]
 
 **Co:** w edytorze LIVE (#182160195850) wyłączone oba osadzenia Clarity (Clarity JS, Clarity Agents JS). Powód: test na kopii #198381043978 - Clarity robił 13-16 s wymuszonego przeliczania układu na stronie produktu (słaba reakcja na kliknięcia, INP u klientów 362 ms). Lokalny `config/settings_data.json` podmieniony na wersję z LIVE.
