@@ -1,3 +1,13 @@
+## 2026-12-22 - edrone: śledzenie przez osadzenie aplikacji (App embed) [panel]
+
+**Co:** w edytorze LIVE (#182160195850) włączone osadzenie „Tracking and onsite (edrone)” (`shopify://apps/edrone/blocks/edrone-embed/...`), ustawienie „Wait for cookie consent” zostało domyślne (ładuje od razu, jak dotąd). Powód: Shopify od 1.03.2027 przestaje ładować skrypty dodane przez ScriptTag (`asyncLoad`), a edrone ładował się tylko tak (2 wpisy `edrone_shopify.js`). Lokalny `config/settings_data.json` podmieniony na wersję z LIVE po zmianie.
+
+**Do dokończenia:** aplikacja edrone w panelu prosi o nowe uprawnienia (Update) - bez tego osadzenie jest zapisane w motywie, ale jeszcze nie pojawia się na stronie. Po akceptacji: sprawdzić, że skrypt idzie z osadzenia, i czy stare wpisy ScriptTag zniknęły (inaczej edrone ładuje się podwójnie).
+
+**Inne skrypty ScriptTag (bez działań):** `fera.placeholder.js` - pusty plik, Fera działa już z rozszerzenia; `cloudwaysapps.com/js/storefront.js` - pusty plik (sam komentarz) po nieznanej aplikacji.
+
+**Jak cofnąć:** wyłączyć przełącznik w Edytor motywu > App embeds > Tracking and onsite (edrone) i zapisać; kopia sprzed zmiany: `automation/backups/edrone-embed-20261222-1846/config/settings_data.json`.
+
 ## 2026-12-17 - Szybkość stron produktu: wdrożone na LIVE
 
 **Co:** na LIVE (#182160195850) wgrane `blocks/_product-media-gallery.liquid` i `snippets/product-media.liquid` w wersji przetestowanej na kopii (commit `c19daf6`): pierwsze zdjęcie galerii z wysokim priorytetem, zamknięte okno powiększenia nie pobiera zdjęć. Ikona d20 `icon-footer-asset.svg` (MediaImage 46068764246282) podmieniona w miejscu przez `fileUpdate` na wersję 6 KB - ta sama nazwa pliku, więc stopka i ok. 104 szablony dostały ją bez zmian w szablonach.
