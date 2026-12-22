@@ -2,7 +2,7 @@
 
 **Co:** w edytorze LIVE (#182160195850) włączone osadzenie „Tracking and onsite (edrone)” (`shopify://apps/edrone/blocks/edrone-embed/...`), ustawienie „Wait for cookie consent” zostało domyślne (ładuje od razu, jak dotąd). Powód: Shopify od 1.03.2027 przestaje ładować skrypty dodane przez ScriptTag (`asyncLoad`), a edrone ładował się tylko tak (2 wpisy `edrone_shopify.js`). Lokalny `config/settings_data.json` podmieniony na wersję z LIVE po zmianie.
 
-**Do dokończenia:** aplikacja edrone w panelu prosi o nowe uprawnienia (Update) - bez tego osadzenie jest zapisane w motywie, ale jeszcze nie pojawia się na stronie. Po akceptacji: sprawdzić, że skrypt idzie z osadzenia, i czy stare wpisy ScriptTag zniknęły (inaczej edrone ładuje się podwójnie).
+**Do dokończenia:** ekran nowych uprawnień edrone zniknął przy ponownym otwarciu aplikacji (nikt w tej sesji nie kliknął Update). Aplikacja pokazuje „Could not complete the on-site configuration”, a „Try again” kończy się 404 wewnątrz aplikacji. Osadzenie jest zapisane w motywie, ale nie renderuje się na stronie (22.12, strona koszyka i wyszukiwarki). Stary ScriptTag nadal działa, więc śledzenie nie jest przerwane. Sprawa po stronie edrone - zgłosić do supportu, potem sprawdzić, że skrypt idzie z osadzenia i że stare wpisy ScriptTag zniknęły.
 
 **Inne skrypty ScriptTag (bez działań):** `fera.placeholder.js` - pusty plik, Fera działa już z rozszerzenia; `cloudwaysapps.com/js/storefront.js` - pusty plik (sam komentarz) po nieznanej aplikacji.
 
