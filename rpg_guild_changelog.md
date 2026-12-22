@@ -1,3 +1,11 @@
+## 2026-12-22 - Logowanie klientów przez Google [panel]
+
+**Co:** Ustawienia > Customer accounts > Authentication > Google: włączone („On”). Aplikacja Google Cloud: projekt „RPG Guild Customer Login” (`rpg-guild-customer-login`, organizacja rpgguild.shop, konto contact@rpgguild.shop), ekran zgody „RPG Guild”, External, status „In production”, bez logo (logo wymagałoby weryfikacji Google). Klient OAuth „Shopify customer accounts” (Web) z 2 originami i 2 redirectami podanymi przez Shopify. Domeny autoryzowane: rpgguild.shop, shopify.com (myshopify.com Google odrzuca - publiczny sufiks). Client ID i sekret: `~/.secrets/rpg_google_customer_login_client_id` / `_client_secret` (sekret Google pokazuje tylko raz; nowy można dodać w Clients).
+
+**Sprawdzone na LIVE:** strona logowania klienta pokazuje „Continue with Google”, klik prowadzi do ekranu logowania Google bez błędu. Pełne logowanie prawdziwym kontem - do testu Jana.
+
+**Jak cofnąć:** w Shopify Authentication > Google > Turn off; w Google Cloud usunąć klienta albo projekt.
+
 ## 2026-12-22 - LCP strony produktu: test aplikacji na kopii (LIVE bez zmian)
 
 **Co:** kopia LIVE #198386286858 (usunięta po teście), PageSpeed telefon, Tiamat. Kolejno wyłączane osadzenia: Progressify (A), + Easy Bundle (B), + Molin AI (C).
