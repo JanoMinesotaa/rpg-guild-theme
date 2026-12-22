@@ -1,3 +1,11 @@
+## 2026-12-22 - Clarity: sprzątanie śladów + usunięta kopia testowa [CLI]
+
+**Co:** z `config/settings_data.json` (LIVE #182160195850) usunięte 2 martwe bloki osadzeń Microsoft Clarity (clarity_js, brandAgents_js) - zostały po odinstalowaniu jako wyłączone. Wgrane `--only config/settings_data.json`. Usunięta kopia motywu „Clarity test 2026-12-22” (#198381043978). W motywie nie ma już żadnego odwołania do Clarity (słowo „clarity” w opisach kolekcji mind-flayer, lizardfolk, demon to zwykły tekst).
+
+**Sprawdzone na LIVE:** settings_data z LIVE identyczny z repo, 0 wystąpień clarity; strona działa, 0 clarity.ms w HTML.
+
+**Jak cofnąć:** wgrać `automation/backups/clarity-slady-20261222-2057/config/settings_data.json` (bez sensu, póki aplikacja jest odinstalowana).
+
 ## 2026-12-22 - EG Auto Add to Cart: gratisy bez klientów B2B [panel]
 
 **Co:** w EG (panel aplikacji) 4 reguły gratisów rozdzielone wg rady wsparcia EG (Stephanie, 506 Support, 12.12):
