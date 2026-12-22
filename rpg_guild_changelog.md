@@ -1,3 +1,14 @@
+## 2026-12-22 - EG Auto Add to Cart: gratisy bez klientów B2B [panel]
+
+**Co:** w EG (panel aplikacji) 4 reguły gratisów rozdzielone wg rady wsparcia EG (Stephanie, 506 Support, 12.12):
+- nowe kopie, aktywne, celowanie „Existing customers who are logged in” + „Not B2B customers”: FREE Potion - logged in (not B2B), Bonus mini 1 - logged in (not B2B), FREE CS - logged in (not B2B), monthly in cart - logged in (not B2B),
+- oryginały (FREE Potion, Bonus mini 1, FREE CS, monthly in cart): celowanie z „All store visitors” na „Visitors who are not logged in customers”.
+Progi i produkty bez zmian. EG przy zapisie wymusił „Do not apply any discounts” w 3 oryginałach (gratisy kosztują 0 USD, więc rabaty EG FREE Potion / FREE Monthly / BONUS RANDOM MINI nic nie robiły). CHONK DICE i Woreczki (wstrzymane) nietknięte.
+
+**Sprawdzone na LIVE:** gość w czystej przeglądarce, koszyk 128,25 USD (15 figurek) - EG dodał 4 gratisy po 0 USD (Character Sheets, Random Free Miniature, Free Potion, FREE Mini of the Month). Do zrobienia: test Jana na koncie B2B Janotest (12 dodań, bez gratisów i bez blokady) i na zwykłym zalogowanym koncie (gratisy są).
+
+**Jak cofnąć:** w 4 oryginałach celowanie z powrotem na „All store visitors”, 4 kopie „- logged in (not B2B)” wstrzymać albo usunąć.
+
 ## 2026-12-22 - Microsoft Clarity odinstalowany ze sklepu [panel]
 
 **Co:** Ustawienia > Aplikacje > Microsoft Clarity > Uninstall (decyzja Jana). Razem z aplikacją zniknął jej piksel z Customer events. Przed odinstalowaniem pobrany panel Clarity z 30 dni: `automation/backups/clarity-eksport-20261222/` (PDF + CSV). Projekt Clarity y7fbxwg35x zostaje na koncie contact@rpgguild.shop (clarity.microsoft.com); Shopify w ciągu 48 h prosi Microsoft o usunięcie danych osobowych klientów, więc stare nagrania mogą zniknąć.
