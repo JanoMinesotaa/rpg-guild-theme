@@ -1,3 +1,13 @@
+## 2026-12-22 - Microsoft Clarity: osadzenia wyłączone na LIVE [panel]
+
+**Co:** w edytorze LIVE (#182160195850) wyłączone oba osadzenia Clarity (Clarity JS, Clarity Agents JS). Powód: test na kopii #198381043978 - Clarity robił 13-16 s wymuszonego przeliczania układu na stronie produktu (słaba reakcja na kliknięcia, INP u klientów 362 ms). Lokalny `config/settings_data.json` podmieniony na wersję z LIVE.
+
+**Sprawdzone na LIVE:** w HTML brak bloków i skryptu clarity.ms.
+
+**Zostaje:** piksel Clarity w Ustawienia > Customer events (tryb „Always on”, projekt y7fbxwg35x) dalej ładuje Clarity. Panel nie ma opcji odłączenia piksela, aplikacja Clarity też nie - wyłączy go tylko odinstalowanie aplikacji (czeka na decyzję Jana).
+
+**Jak cofnąć:** włączyć oba przełączniki w Edytor motywu > App embeds > Microsoft Clarity i zapisać; kopia sprzed zmiany: `automation/backups/clarity-off-20261222-1928/config/settings_data.json`.
+
 ## 2026-12-22 - Szybkość strony produktu: test Clarity na kopii motywu (LIVE bez zmian)
 
 **Co:** kopia LIVE „Clarity test 2026-12-22 (kopia LIVE)” (#198381043978), na niej wyłączone osadzenia Microsoft Clarity (clarity_js, brandAgents_js) w `config/settings_data.json`. Pomiar: Google PageSpeed, telefon, Tiamat, po 3 przebiegi.
