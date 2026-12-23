@@ -1,3 +1,14 @@
+## 2026-12-23 - Noc 1.01: kody i gratis ustawione z góry, mapa skarbów w automacie [API, panel]
+
+**Zmienione na żywo (przełączy się samo, bez naszych serwerów):**
+- Kod `NAT20` (`gid://shopify/DiscountCodeNode/1577499164938`): start 1.01.2027 00:00 czasu polskiego, bez końca. Status „zaplanowany”. Było: wygasły 25.11.2026.
+- Kod `FREECS` (`gid://shopify/DiscountCodeNode/1576211022090`): koniec 31.12.2026 23:59:59. Było: bez końca.
+- Aplikacja EG Auto Add to Cart, reguły „FREE CS” i „FREE CS - logged in (not B2B)”: harmonogram do 1.01.2027 00:00 (CET). Aplikacja daje godziny tylko co 30 minut. Było: „Run this rule continuously”.
+
+**Jak cofnąć:** NAT20 - ustawić datę końca w przeszłości; FREECS - usunąć datę końca; EG - w obu regułach wrócić do „Run this rule continuously”.
+
+**Przygotowane, jeszcze nie na żywo:** automat nocy 1.01 podmienia też mapę skarbów na 9 szablonach produktu z wersji „100 $/€ = Free Character Sheet” na podstawową (`Obszar_roboczy_14_od_Janek_via_Slack_1.webp`, DE `Mapa_DE.png`, FR `Mapa_FR.png`). Sprawdzone na kopii #198424887562: strona produktu EN, DE, FR pokazuje właściwą mapę. Kopie plików: `automation/mapy-skarbow-stare/`.
+
 ## 2026-12-23 - Noc 1.01: automat motywu i zdjęcia sprawdzony na kopii [API, kopia]
 
 **Co:** kopia LIVE „Podgląd 1.01.2027 (test automatu)” #198424887562 (niepublikowana). Automat z repo bramy (gałąź `ceny-noworoczne`, uruchomiony lokalnie, aplikacja /rpg-movie) zapisał na niej 77 plików: usunął sekcję sezonu z 75 szablonów, przycisk „The Long Night (Season SALE)” i komunikat „100 $/€ = Free Character Sheets” ze strony głównej, pozycję „Explore The Long Night Season” z paska ogłoszeń, podmienił film banera na styczniowy (EN w szablonie, DE i FR w tłumaczeniach). Podmiana zdjęcia produktu sprawdzona na tymczasowym produkcie-szkicu (utworzony i usunięty). Ceny: próba na sucho całego katalogu na podglądzie Vercela - 5550 produktów (101 187 wariantów) do wyrównania.
