@@ -1,3 +1,13 @@
+## 2026-12-23 - Ceny: cofnięcie aktu III przygotowane na Vercelu, test zapisu [API]
+
+**Co:** w repo bramy (`Partner-App/gateway-vercel`, gałąź `ceny-noworoczne`, jeszcze nie na produkcji) nowy moduł `ceny/`: zadanie cenowe leży w bazie i jest wykonywane przez harmonogram Vercela co 5 minut, porcjami, wznawialnie, bez laptopa. Zapis tylko tam, gdzie sklep ma nadal dokładnie cenę z kampanii; produkty zmienione ręcznie zostają i trafiają do raportu na Slacku.
+- Próba na sucho na podglądzie Vercela: 5271 produktów (95 770 wariantów) w 161 s, 5270 do cofnięcia, 1 pominięty (`custom-print-service-rpg-guild`, cena zmieniona ręcznie).
+- Test zapisu z Vercela (aplikacja Price Manager): 20 produktów (374 warianty) dostało z powrotem te same wartości, które miały - ceny bez zmian, potwierdzone kontrolą po teście. Efekt uboczny: zmieniona data modyfikacji tych 20 produktów.
+
+**Sprawdzone na LIVE:** po teście zapisu 20 z 20 produktów ma nadal cenę aktu III i przekreśloną cenę regularną.
+
+**Jak cofnąć:** nic do cofania, ceny nie zostały zmienione. Zadania testowe w bazie mają status `done`.
+
 ## 2026-12-22 - Logowanie klientów przez Google [panel]
 
 **Co:** Ustawienia > Customer accounts > Authentication > Google: włączone („On”). Aplikacja Google Cloud: projekt „RPG Guild Customer Login” (`rpg-guild-customer-login`, organizacja rpgguild.shop, konto contact@rpgguild.shop), ekran zgody „RPG Guild”, External, status „In production”, bez logo (logo wymagałoby weryfikacji Google). Klient OAuth „Shopify customer accounts” (Web) z 2 originami i 2 redirectami podanymi przez Shopify. Domeny autoryzowane: rpgguild.shop, shopify.com (myshopify.com Google odrzuca - publiczny sufiks). Client ID i sekret: `~/.secrets/rpg_google_customer_login_client_id` / `_client_secret` (sekret Google pokazuje tylko raz; nowy można dodać w Clients).
