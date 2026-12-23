@@ -1,3 +1,11 @@
+## 2026-12-23 - Noc 1.01: księżyc w menu Globo i mapy FR/DE w euro [poza repo]
+
+- **Stopka LIVE (motyw 182160195850):** w `sections/footer-group.json` dodana pusta sekcja `noc_ln_menu` (custom-liquid, treść `<!-- noc-1-01 menu -->`, 0 px). Kopia sprzed zmiany: `automation/kopie-noc-1-01/footer-group-przed.json`.
+- **Księżyc:** o 00:00 automat podmienia treść tej sekcji na CSS ukrywający pozycje menu Globo z linkiem do `/pages/the-long-night-rpg-guild-sale-season` (4 pozycje, komputer i telefon; sprawdzone na żywej stronie). Po nocy w motywie nie zostaje żaden link do tej strony; sama strona działa dalej pod adresem.
+- **Mapy FR/DE w euro:** zaakceptowane wersje z wyciętym tłem (911×898) wgrane do plików sklepu jako `Mapa_FR_EUR.png` i `Mapa_DE_EUR.png`; w `automation/noc-1-01-kroki.json` podpięte w 18 tłumaczeniach (9 szablonów produktu × DE/FR). Pliki: `automation/mapy-skarbow-stare/euro-final/`.
+- **Zadania:** job 7 i 9 wyłączone; uzbrojony job 11 „Noc 1.01: motyw, księżyc, mapy EUR, zdjęcie” (start 2026-12-31T23:00:00Z) + job 8 (ceny). Próba na sucho z crona Vercela (job 10): 78 plików do zmiany, 0 błędów.
+- Styczeń: sekcję `noc_ln_menu` ze stopki można usunąć, gdy Globo nie ma już pozycji z księżycem.
+
 ## 2026-12-23 - Noc 1.01: zadania uzbrojone na żywo [poza repo]
 
 - Na prośbę Jana uzbrojone w bazie automatu (Vercel `rpg-gateway`, cron co 5 min) dwa zadania `live` ze startem 2026-12-31T23:00:00Z (1.01.2027 00:00 czasu polskiego): job 7 „Noc 1.01: motyw i zdjęcie” (kroki z `automation/noc-1-01-kroki.json`: motyw LIVE + zdjęcie Mini of the Month) i job 8 „Noc 1.01: ceny regularne” (cały katalog, bez compare-at).
