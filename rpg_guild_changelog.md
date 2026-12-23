@@ -1,3 +1,10 @@
+## 2026-12-23 - Noc 1.01: zadania uzbrojone na żywo [poza repo]
+
+- Na prośbę Jana uzbrojone w bazie automatu (Vercel `rpg-gateway`, cron co 5 min) dwa zadania `live` ze startem 2026-12-31T23:00:00Z (1.01.2027 00:00 czasu polskiego): job 7 „Noc 1.01: motyw i zdjęcie” (kroki z `automation/noc-1-01-kroki.json`: motyw LIVE + zdjęcie Mini of the Month) i job 8 „Noc 1.01: ceny regularne” (cały katalog, bez compare-at).
+- Kroki job 7 zapisały się w bazie przy uzbrojeniu: zmiana `noc-1-01-kroki.json` (np. mapy FR/DE w euro) wymaga ponownego uzbrojenia.
+- Cofnięcie przed startem: `node tools/ceny.ts off` w `Partner-App/gateway-vercel`. Punkt cofnięcia kodu: tag `przed-nocą-1-01`.
+- Drugi mail porzuconego koszyka w edrone: 2.01.2027 ręcznie (Todoist `6jFf649GGP3r2FQ9`).
+
 ## 2026-12-23 - Noc 1.01: automat na produkcji Vercela, mail Mini of the Month [poza repo]
 
 - **Automat nocy 1.01 wgrany na produkcję** (`gateway.rpgguild.shop`, repo rpg-gateway, main = `66b5023`; punkt cofnięcia: tag `przed-nocą-1-01` = `87024b4`). Na Vercelu doszły 2 ustawienia: `MOVIE_CLIENT_ID`, `MOVIE_CLIENT_SECRET`.
