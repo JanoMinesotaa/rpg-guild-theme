@@ -4,7 +4,7 @@
 - **Próba na sucho przez prawdziwy harmonogram**, bez laptopa: motyw 77 plików do zmiany, zdjęcie Mini of the Month 1 do dodania i 1 do zdjęcia, ceny 5550 produktów. Nic nie zapisano na sklepie. Błędy: 0.
 - **Strażnik** (rpg-gateway-watchdog, `9ad6ae6`) pilnuje teraz także automatu `ceny`.
 - **Zadania na żywo NIE są jeszcze uzbrojone** - czekają na zgodę Jana.
-- **Pliki sklepu:** dodane `motm-2027-01-hero-v2.jpg` (w mailu, z napisem „Painted example”), `motm-2027-01-kobold.png` oraz nieużywany już `motm-2027-01-hero.jpg` (wersja bez napisu, do usunięcia przy okazji).
+- **Pliki sklepu:** dodane `motm-2027-01-hero-v3.jpg` (w mailu, pionowy napis „Painted example”), `motm-2027-01-kobold.png` oraz nieużywane już `motm-2027-01-hero.jpg` i `motm-2027-01-hero-v2.jpg` (do usunięcia przy okazji).
 - Mail: `maile-edrone/styczen-2027/motm-styczen-2027.html`, zasady: `Free-Mini-of-the-Month/MAIL-MOTM-zasady.md`. Do edrone jeszcze nie wgrany.
 
 ## 2026-12-23 - Noc 1.01: kody i gratis ustawione z góry, mapa skarbów w automacie [API, panel]
