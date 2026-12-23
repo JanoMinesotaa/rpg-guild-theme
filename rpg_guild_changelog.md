@@ -1,3 +1,9 @@
+## 2026-12-23 - Mail MOTM styczeń: medalion v2 i mapa do maili [poza repo]
+
+- **Pliki sklepu (nowe, nic na stronie się nie zmienia):** `motm-2027-01-kobold-v2.png` (pieczęć FREE o 30% mniejsza, figurka wyżej i w prawo) i `treasure-map-mail-en.png` (mapa skarbów bez pieczęci lakowej, tylko do maili). Mapa na stronach produktów bez zmian.
+- **Mail:** `maile-edrone/styczen-2027/motm-styczen-2027.html` używa nowych obrazów; większe odstępy wokół przycisku „View Miniature” i nagłówka „For even more extra value”, wpisane inline (nie tylko w `@media`).
+- Zasady: `Free-Mini-of-the-Month/MAIL-MOTM-zasady.md`, nowa sekcja „Odstępy”.
+
 ## 2026-12-23 - Noc 1.01: księżyc w menu Globo i mapy FR/DE w euro [poza repo]
 
 - **Stopka LIVE (motyw 182160195850):** w `sections/footer-group.json` dodana pusta sekcja `noc_ln_menu` (custom-liquid, treść `<!-- noc-1-01 menu -->`, 0 px). Kopia sprzed zmiany: `automation/kopie-noc-1-01/footer-group-przed.json`.
