@@ -1,3 +1,11 @@
+## 2026-12-23 - Pliki na styczeń: 3 filmy banera i zdjęcie Mini of the Month [API]
+
+**Co:** do Plików sklepu wgrane (aplikacja /rpg-movie, `stagedUploadsCreate` + `fileCreate`) i czekają w stanie READY, nigdzie nieużyte: `Stronka RPG Banner film 01_2027_ENG.mp4` (Video 52024738906378), `..._DE.mp4` (52024739004682), `..._FR.mp4` (52024739365130) oraz `BadgeStyczen2027.webp` (MediaImage 52024739561738). Motyw i produkt bez zmian. Przełączenie zrobi automat na Vercelu 1.01 00:00 - specyfikacja: `automation/NOC-1-01-filmy-i-zdjecie.md`. Filmy w Plikach: 975 → 978 (limit Grow 1000).
+
+**Sprawdzone na LIVE:** strona główna dalej pokazuje film grudniowy, produkt FREE Mini of the Month ma dalej 4 zdjęcia z grudniowym jako głównym.
+
+**Jak cofnąć:** usunąć te 4 pliki w Content > Files.
+
 ## 2026-12-23 - Ceny: cofnięcie aktu III przygotowane na Vercelu, test zapisu [API]
 
 **Co:** w repo bramy (`Partner-App/gateway-vercel`, gałąź `ceny-noworoczne`, jeszcze nie na produkcji) nowy moduł `ceny/`: zadanie cenowe leży w bazie i jest wykonywane przez harmonogram Vercela co 5 minut, porcjami, wznawialnie, bez laptopa. Zapis tylko tam, gdzie sklep ma nadal dokładnie cenę z kampanii; produkty zmienione ręcznie zostają i trafiają do raportu na Slacku.
