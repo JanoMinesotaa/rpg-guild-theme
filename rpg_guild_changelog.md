@@ -1,3 +1,11 @@
+## 2026-12-23 - Noc 1.01: automat motywu i zdjęcia sprawdzony na kopii [API, kopia]
+
+**Co:** kopia LIVE „Podgląd 1.01.2027 (test automatu)” #198424887562 (niepublikowana). Automat z repo bramy (gałąź `ceny-noworoczne`, uruchomiony lokalnie, aplikacja /rpg-movie) zapisał na niej 77 plików: usunął sekcję sezonu z 75 szablonów, przycisk „The Long Night (Season SALE)” i komunikat „100 $/€ = Free Character Sheets” ze strony głównej, pozycję „Explore The Long Night Season” z paska ogłoszeń, podmienił film banera na styczniowy (EN w szablonie, DE i FR w tłumaczeniach). Podmiana zdjęcia produktu sprawdzona na tymczasowym produkcie-szkicu (utworzony i usunięty). Ceny: próba na sucho całego katalogu na podglądzie Vercela - 5550 produktów (101 187 wariantów) do wyrównania.
+
+**Sprawdzone na kopii:** strona główna EN i DE, produkt Tiamat - 0 linków do landingu, brak sekcji sezonu, nowe filmy. Zrzut: `automation/preview/noc-1-01-kopia-strona-glowna.png`.
+
+**LIVE:** bez zmian. **Jak cofnąć:** usunąć kopię #198424887562. Plan: `automation/NOC-1-01-PLAN.md`.
+
 ## 2026-12-23 - Pliki na styczeń: 3 filmy banera i zdjęcie Mini of the Month [API]
 
 **Co:** do Plików sklepu wgrane (aplikacja /rpg-movie, `stagedUploadsCreate` + `fileCreate`) i czekają w stanie READY, nigdzie nieużyte: `Stronka RPG Banner film 01_2027_ENG.mp4` (Video 52024738906378), `..._DE.mp4` (52024739004682), `..._FR.mp4` (52024739365130) oraz `BadgeStyczen2027.webp` (MediaImage 52024739561738). Motyw i produkt bez zmian. Przełączenie zrobi automat na Vercelu 1.01 00:00 - specyfikacja: `automation/NOC-1-01-filmy-i-zdjecie.md`. Filmy w Plikach: 975 → 978 (limit Grow 1000).
