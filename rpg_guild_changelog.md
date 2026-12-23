@@ -1,3 +1,12 @@
+## 2026-12-23 - Noc 1.01: automat na produkcji Vercela, mail Mini of the Month [poza repo]
+
+- **Automat nocy 1.01 wgrany na produkcję** (`gateway.rpgguild.shop`, repo rpg-gateway, main = `66b5023`; punkt cofnięcia: tag `przed-nocą-1-01` = `87024b4`). Na Vercelu doszły 2 ustawienia: `MOVIE_CLIENT_ID`, `MOVIE_CLIENT_SECRET`.
+- **Próba na sucho przez prawdziwy harmonogram**, bez laptopa: motyw 77 plików do zmiany, zdjęcie Mini of the Month 1 do dodania i 1 do zdjęcia, ceny 5550 produktów. Nic nie zapisano na sklepie. Błędy: 0.
+- **Strażnik** (rpg-gateway-watchdog, `9ad6ae6`) pilnuje teraz także automatu `ceny`.
+- **Zadania na żywo NIE są jeszcze uzbrojone** - czekają na zgodę Jana.
+- **Pliki sklepu:** dodane `motm-2027-01-hero.jpg` i `motm-2027-01-kobold.png` (obrazy maila Mini of the Month na styczeń).
+- Mail: `maile-edrone/styczen-2027/motm-styczen-2027.html`, zasady: `Free-Mini-of-the-Month/MAIL-MOTM-zasady.md`. Do edrone jeszcze nie wgrany.
+
 ## 2026-12-23 - Noc 1.01: kody i gratis ustawione z góry, mapa skarbów w automacie [API, panel]
 
 **Zmienione na żywo (przełączy się samo, bez naszych serwerów):**
