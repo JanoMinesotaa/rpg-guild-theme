@@ -1,3 +1,9 @@
+## 2026-12-24 - Monthly sale styczeń: Monstrosity 5e -15% uzbrojone [poza repo]
+
+- Bramka cen (`rpg-gateway`, gałąź `promocja-kolekcji`, `ec3c522`): nowy krok `sale` - cena -pct%, regularna jako compare-at; zapis tylko, gdy wariant stoi w cenie regularnej bez przekreślenia.
+- Zadanie 12 „Styczeń: Monstrosity 5e -15%” (live, 1.01 00:00, po zadaniu 8): 203 produkty, 3365 wariantów. Cofnięcie przed startem: `node tools/ceny.ts off 12`.
+- Koniec promocji (31.01) jeszcze nie uzbrojony.
+
 ## 2026-12-23 - Mail MOTM styczeń: medalion v2 i mapa do maili [poza repo]
 
 - **Pliki sklepu (nowe, nic na stronie się nie zmienia):** `motm-2027-01-kobold-v2.png` (pieczęć FREE o 30% mniejsza, figurka wyżej i w prawo) i `treasure-map-mail-en.png` (mapa skarbów bez pieczęci lakowej, tylko do maili). Mapa na stronach produktów bez zmian.
