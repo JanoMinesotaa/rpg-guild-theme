@@ -1,3 +1,10 @@
+## 2026-12-24 - Automat draftów maili (rpg-mail) na produkcji, tryb cienia [poza repo]
+
+- Repo `JanoMinesotaa/rpg-mail`: `main` = `bd7418a` (wcześniej tylko `etap1`), wdrożone na Vercel (projekt `rpg-mail`, cron co minutę). Punkt cofnięcia: tag `przed-wdrozeniem-etap1` (`5236c0d`).
+- Tryb `shadow`: automat czyta skrzynkę contact@, klasyfikuje i pisze drafty, ale niczego nie zapisuje w Gmailu (bez szkiców, bez etykiet). Po 24 h przegląd liczników i błędów, potem `on` dopiero po „tak” Jana.
+- Zasady z `rpg-guild-wiedza/przewodnik/obsluga-maili*` idą od teraz do `main` automatu (workflow `obsluga-maili-do-rpg-mail.yml`, `GALAZ: main`, commit `e592cd5`); bramka akceptacji Jana bez zmian.
+- Wyłączenie natychmiast: w `mail-drafty/app` `node --env-file="$HOME/.secrets/rpg-mail.env" tools/mode.ts off`. Stan: `GET https://rpg-mail.vercel.app/api/status?key=<STATUS_KEY>`.
+
 ## 2026-12-24 - Koniec monthly sale styczeń uzbrojony [poza repo]
 
 - Zadanie 17 „Koniec stycznia: Monstrosity 5e ceny regularne” (live, 1.02.2027 00:00 CET): 203 produkty, 3365 wariantów wracają do ceny regularnej, przekreślenie czyszczone. Zapis tylko tam, gdzie cena = dokładnie -15% z zadania 12; ręcznie zmienione zostają i trafią do raportu.
