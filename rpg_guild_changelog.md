@@ -3,7 +3,7 @@
 - rpg-gateway `main` = `ec3c522` (krok `sale`), wdrożone na Vercel. Próba na sucho z crona: zadanie 14 - 20 produktów do zapisu, 183 dziś przekreślone (Akt III), wejdą po cenach regularnych z zadania 8.
 - Nocne kroki: + usunięcie `hero_longNightBundle` z `page.bundle` (strona Custom Guild's Bundles zostaje), + nowy opis kolekcji Sale („Fresh miniatures land in our sale every month…”). Zadanie 11 wyłączone, nowe zadanie 15 (live, 31.12 23:59:50 CET, przed cenami). Próba: zadanie 13, 79 plików, 0 błędów. Kopia: `automation/kopie-noc-1-01/noc-1-01-kroki-przed-bundle-sale.json`.
 - Pliki: skasowane 8 starych filmów banera (10_2026 ×3, Nov 2026 ×3, Jul 2026 ×2), wideo 970/1000.
-- Uwaga: DE/FR opisu kolekcji Sale po zmianie tekstu wymagają nowego tłumaczenia.
+- Tłumaczenia nowego opisu Sale (DE per du, FR per vous) dopisane do nocy; zadanie 15 wyłączone, nowe zadanie 16 (live, 31.12 23:59:50 CET). Kopia: `automation/kopie-noc-1-01/noc-1-01-kroki-przed-sale-defr.json`.
 
 ## 2026-12-24 - Sprzątanie po The Long Night (część 1) [LIVE + panel]
 
