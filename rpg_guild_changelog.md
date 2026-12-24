@@ -1,3 +1,8 @@
+## 2026-12-24 - Koniec monthly sale styczeń uzbrojony [poza repo]
+
+- Zadanie 17 „Koniec stycznia: Monstrosity 5e ceny regularne” (live, 1.02.2027 00:00 CET): 203 produkty, 3365 wariantów wracają do ceny regularnej, przekreślenie czyszczone. Zapis tylko tam, gdzie cena = dokładnie -15% z zadania 12; ręcznie zmienione zostają i trafią do raportu.
+- Plan: `automation/plan-koniec-monstrosity-2027-01.jsonl` (z zadania 12). Cofnięcie: `node tools/ceny.ts off 17`.
+
 ## 2026-12-24 - Sprzątanie po The Long Night (część 2)
 
 - rpg-gateway `main` = `ec3c522` (krok `sale`), wdrożone na Vercel. Próba na sucho z crona: zadanie 14 - 20 produktów do zapisu, 183 dziś przekreślone (Akt III), wejdą po cenach regularnych z zadania 8.
