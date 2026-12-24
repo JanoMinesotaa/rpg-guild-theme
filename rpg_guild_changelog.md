@@ -1,3 +1,9 @@
+## 2026-12-24 - Sprzątanie po The Long Night (część 1) [LIVE + panel]
+
+- `templates/collection.spooky-collection.json` (kolekcja Spooky Miniatures): usunięta sekcja `ln_col_hero` (baner „Act I · Blood Moon Rising”, nieaktualne „October Exclusive”). Kopia: `automation/kopie-noc-1-01/collection.spooky-collection-przed-24-12.json`. Sprawdzone na żywo: banera brak, strona 200.
+- Kod `SUBSCRIBER TROPHY` (18 USD na Character Sheets, 0 użyć od 2024): wyłączony (`discountCodeDeactivate`, status EXPIRED). Konfiguracja została, można włączyć z powrotem.
+- Todoist 2.01 10:30: osobne zadanie na usunięcie księżyca w Globo i sekcji `noc_ln_menu`.
+
 ## 2026-12-24 - Monthly sale styczeń: Monstrosity 5e -15% uzbrojone [poza repo]
 
 - Bramka cen (`rpg-gateway`, gałąź `promocja-kolekcji`, `ec3c522`): nowy krok `sale` - cena -pct%, regularna jako compare-at; zapis tylko, gdy wariant stoi w cenie regularnej bez przekreślenia.
