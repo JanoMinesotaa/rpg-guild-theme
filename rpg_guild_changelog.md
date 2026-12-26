@@ -1,3 +1,10 @@
+## 2026-12-26 - Automat draftów maili (rpg-mail) włączony: tryb on [poza repo]
+
+- 26.12 20:27 CET, po „tak” Jana: tryb `shadow` → `on`. Bez zmian w kodzie (`main` = `bd7418a`). Pierwszy przebieg po włączeniu: 0 błędów.
+- Od teraz automat zapisuje w skrzynce contact@ szkice odpowiedzi w wątkach klientów i etykietę „Do decyzji” (tworzy ją sam przy pierwszym użyciu). Niczego nie wysyła, niczego nie oznacza jako przeczytane.
+- Maile z okresu próby (24.12 01:50 - 26.12 20:27) są już zaliczone jako obsłużone i szkicu nie dostaną: odpowiedź ręczna.
+- Wyłączenie natychmiast: w `mail-drafty/app` `node --env-file="$HOME/.secrets/rpg-mail.env" tools/mode.ts off`.
+
 ## 2026-12-24 - Automat draftów maili (rpg-mail) na produkcji, tryb cienia [poza repo]
 
 - Repo `JanoMinesotaa/rpg-mail`: `main` = `bd7418a` (wcześniej tylko `etap1`), wdrożone na Vercel (projekt `rpg-mail`, cron co minutę). Punkt cofnięcia: tag `przed-wdrozeniem-etap1` (`5236c0d`).
