@@ -2,7 +2,7 @@
 
 - 26.12 20:27 CET, po „tak” Jana: tryb `shadow` → `on`. Bez zmian w kodzie (`main` = `bd7418a`). Pierwszy przebieg po włączeniu: 0 błędów.
 - Od teraz automat zapisuje w skrzynce contact@ szkice odpowiedzi w wątkach klientów i etykietę „Do decyzji” (tworzy ją sam przy pierwszym użyciu). Niczego nie wysyła, niczego nie oznacza jako przeczytane.
-- Maile z okresu próby (24.12 01:50 - 26.12 20:27) są już zaliczone jako obsłużone i szkicu nie dostaną: odpowiedź ręczna.
+- Maile z okresu próby (24.12 01:50 - 26.12 20:27) automat zaliczył bez szkicu. Na prośbę Jana 26.12 ok. 20:39 dorobione jednorazowo szkice do nieodpisanych maili klientów od 22.12: 8 sztuk, tym samym kodem. Sprawdzone w Gmailu: adresat, wątek, podpis, stopka, etykieta, mail klienta dalej nieprzeczytany.
 - Wyłączenie natychmiast: w `mail-drafty/app` `node --env-file="$HOME/.secrets/rpg-mail.env" tools/mode.ts off`.
 
 ## 2026-12-24 - Automat draftów maili (rpg-mail) na produkcji, tryb cienia [poza repo]
