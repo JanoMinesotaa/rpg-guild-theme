@@ -3,8 +3,9 @@
 - **Co:** z bramy `gateway.rpgguild.shop` usunięte oba połączenia Crippled God: Order Desk (Shopify + Etsy, adresy z Shippo) i aplikacja Shopify `cgshop`. Nowe zamówienia CG nie wchodzą już do Base, numery przesyłek nie wracają do Order Desk. `rpg-gateway` `main` = `f512f2a`.
 - **Dlaczego:** współpraca zakończona 28.12.2026, polecenie Jana.
 - **Sprawdzone:** testy 73/73; przebieg 2.01 06:18 CET na nowej wersji obsłużył tylko sklep testowy i Tistę, 0 błędów; `/status` wszystkich bram `on`; adres webhooków CG zwraca 404.
+- **Klucze:** z Vercela usunięte 5 zmiennych CG (`CG_SHIPPO_TOKEN`, `APP_CGSHOP_CLIENT_ID`, `APP_CGSHOP_CLIENT_SECRET`, `ORDERDESK_STORE_ID`, `ORDERDESK_API_KEY`), po „tak” Jana. Brama wdrożona ponownie z tym samym kodem. Unieważnienie kluczy po stronie partnera jeszcze przed nami.
 - **Zostaje:** statusy i zamówienia CG w Base (bez zmian), moduły Order Desk i Shippo w kodzie jako wzór. Nowe pliki w repo wiedzy: `przewodnik/nowy-partner.md`, `przewodnik/nowy-partner-order-desk.md`.
-- **Jak cofnąć:** `git revert f512f2a` i push w `Partner-App/gateway-vercel` (stan sprzed zmiany: tag `przed-wylaczeniem-cg-20270102`).
+- **Jak cofnąć:** najpierw dodać z powrotem 5 zmiennych w Vercelu, potem `git revert f512f2a` i push w `Partner-App/gateway-vercel` (stan sprzed zmiany: tag `przed-wylaczeniem-cg-20270102`).
 
 ## 2026-12-26 - Automat draftów maili (rpg-mail) włączony: tryb on [poza repo]
 
