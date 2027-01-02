@@ -1,3 +1,11 @@
+## 2027-01-02 - Brama partnerów: Crippled God Foundry odłączony [poza repo]
+
+- **Co:** z bramy `gateway.rpgguild.shop` usunięte oba połączenia Crippled God: Order Desk (Shopify + Etsy, adresy z Shippo) i aplikacja Shopify `cgshop`. Nowe zamówienia CG nie wchodzą już do Base, numery przesyłek nie wracają do Order Desk. `rpg-gateway` `main` = `f512f2a`.
+- **Dlaczego:** współpraca zakończona 28.12.2026, polecenie Jana.
+- **Sprawdzone:** testy 73/73; przebieg 2.01 06:18 CET na nowej wersji obsłużył tylko sklep testowy i Tistę, 0 błędów; `/status` wszystkich bram `on`; adres webhooków CG zwraca 404.
+- **Zostaje:** statusy i zamówienia CG w Base (bez zmian), moduły Order Desk i Shippo w kodzie jako wzór. Nowe pliki w repo wiedzy: `przewodnik/nowy-partner.md`, `przewodnik/nowy-partner-order-desk.md`.
+- **Jak cofnąć:** `git revert f512f2a` i push w `Partner-App/gateway-vercel` (stan sprzed zmiany: tag `przed-wylaczeniem-cg-20270102`).
+
 ## 2026-12-26 - Automat draftów maili (rpg-mail) włączony: tryb on [poza repo]
 
 - 26.12 20:27 CET, po „tak” Jana: tryb `shadow` → `on`. Bez zmian w kodzie (`main` = `bd7418a`). Pierwszy przebieg po włączeniu: 0 błędów.
